@@ -13,6 +13,9 @@ export type StudyDesign =
   | 'Registry study'
   | 'Cohort study'
   | 'Cross-national survey'
+  | 'Population survey'
+  | 'Questionnaire study'
+  | 'Historical demography'
   | 'Laboratory experiment'
   | 'Field experiment'
   | 'Regulatory analysis'
@@ -35,7 +38,7 @@ export interface DistributionEffect {
   basis: EffectBasis;
   axis: TraitAxis;
   /** Men's standard deviation divided by women's, when the source reports unequal spread. */
-  varianceRatio?: number;
+  sdRatio?: number;
 }
 
 /** Two proportions, drawn as a latent tendency crossing a shared threshold. */
@@ -100,7 +103,9 @@ export interface Study {
   effect: Effect;
   /** How the effect figure was obtained from the source. */
   effectNote: string;
-  etiology: EtiologyWeights;
+  /** Omitted when there is no single difference whose origin could be weighed. */
+  etiology?: EtiologyWeights;
+  etiologyNote?: string;
   citation: Citation;
   /** Sample drawn mostly from Western, educated, industrialised, rich, democratic societies. */
   weird: boolean;

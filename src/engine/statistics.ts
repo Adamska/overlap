@@ -1,4 +1,4 @@
-import type { Effect, Group } from '@/types/atlas';
+import type { DistributionEffect, Effect, Group, RateEffect } from '@/types/atlas';
 
 const INV_SQRT_TAU = 1 / Math.sqrt(2 * Math.PI);
 
@@ -14,7 +14,7 @@ export interface CurvePair {
 
 export interface ResolvedEffect {
   d: number;
-  varianceRatio: number;
+  sdRatio: number;
   /** Position of a fixed threshold in pooled-SD units, for effects reported as two rates. */
   threshold: number | null;
 }
@@ -47,8 +47,8 @@ export function normalQuantile(p: number): number {
   if (p <= 0) return -Infinity;
   if (p >= 1) return Infinity;
   const a = [
-    -39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269,
-    -30.66479806614716, 2.506628277459239,
+    -39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716,
+    2.506628277459239,
   ] as const;
   const b = [
     -54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972,
@@ -79,11 +79,11 @@ export function normalQuantile(p: number): number {
  * With r = σ_men / σ_women and pooled variance (σ_w² + σ_m²) / 2 = 1:
  * σ_w = √(2 / (1 + r²)),  σ_m = r σ_w,  μ_w = +d/2,  μ_m = −d/2.
  */
-export function curvePair(d: number, varianceRatio = 1): CurvePair {
-  const sdWomen = Math.sqrt(2 / (1 + varianceRatio * varianceRatio));
+export function curvePair(d: number, sdRatio = 1): CurvePair {
+  const sdWomen = Math.sqrt(2 / (1 + sdRatio * sdRatio));
   return {
     women: { mean: d / 2, sd: sdWomen },
-    men: { mean: -d / 2, sd: varianceRatio * sdWomen },
+    men: { mean: -d / 2, sd: sdRatio * sdWomen },
   };
 }
 
@@ -91,9 +91,9 @@ export function curvePair(d: number, varianceRatio = 1): CurvePair {
  * Overlapping coefficient OVL = ∫ min(f, g) dx.
  * For equal variances this reduces to OVL = 2 Φ(−|d| / 2).
  */
-export function overlapCoefficient(d: number, varianceRatio = 1): number {
-  if (Math.abs(varianceRatio - 1) < 1e-6) return 2 * normalCdf(-Math.abs(d) / 2);
-  const { women, men } = curvePair(d, varianceRatio);
+export function overlapCoefficient(d: number, sdRatio = 1): number {
+  if (Math.abs(sdRatio - 1) < 1e-6) return 2 * normalCdf(-Math.abs(d) / 2);
+  const { women, men } = curvePair(d, sdRatio);
   const steps = 800;
   const lo = -9;
   const dx = 18 / steps;
@@ -136,8 +136,8 @@ export interface TailComparison {
   ratio: number;
 }
 
-export function compareTails(d: number, threshold: number, varianceRatio = 1): TailComparison {
-  const pair = curvePair(d, varianceRatio);
+export function compareTails(d: number, threshold: number, sdRatio = 1): TailComparison {
+  const pair = curvePair(d, sdRatio);
   const women = shareAbove(threshold, pair.women);
   const men = shareAbove(threshold, pair.men);
   const leading: Group = women >= men ? 'women' : 'men';
@@ -169,13 +169,15 @@ export function magnitude(d: number): Magnitude {
   return 'very large';
 }
 
+export function resolveEffect(effect: DistributionEffect | RateEffect): ResolvedEffect;
+export function resolveEffect(effect: Effect): ResolvedEffect | null;
 export function resolveEffect(effect: Effect): ResolvedEffect | null {
   if (effect.kind === 'distribution') {
-    return { d: effect.d, varianceRatio: effect.varianceRatio ?? 1, threshold: null };
+    return { d: effect.d, sdRatio: effect.sdRatio ?? 1, threshold: null };
   }
   if (effect.kind === 'rate') {
     const latent = latentDifference(effect.women, effect.men);
-    return { d: latent.d, varianceRatio: 1, threshold: latent.threshold };
+    return { d: latent.d, sdRatio: 1, threshold: latent.threshold };
   }
   return null;
 }

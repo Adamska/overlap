@@ -1,4 +1,11 @@
-import type { DistributionEffect, GapEffect, Group, PlainSummary, RateEffect, Study } from '@/types/atlas';
+import type {
+  DistributionEffect,
+  GapEffect,
+  Group,
+  PlainSummary,
+  RateEffect,
+  Study,
+} from '@/types/atlas';
 import {
   averageExceeds,
   compareTails,
@@ -42,11 +49,17 @@ export function formatRatio(ratio: number): string {
   return decimal.format(ratio);
 }
 
-/** Smallest round crowd in which the rarer outcome still shows up as at least one whole person. */
+/**
+ * Smallest round crowd in which both outcomes come out as whole people without distorting
+ * either rate: each count must be at least one and within 6% of its exact value once rounded.
+ */
 export function crowdBase(women: number, men: number): number {
-  const rarest = Math.max(Math.min(women, men), 1e-9);
+  const faithful = (rate: number, base: number): boolean => {
+    const exact = rate * base;
+    return exact >= 0.95 && Math.abs(Math.round(exact) - exact) / exact <= 0.06;
+  };
   for (const base of [100, 1_000, 10_000, 100_000]) {
-    if (rarest * base >= 0.95) return base;
+    if (faithful(women, base) && faithful(men, base)) return base;
   }
   return 100_000;
 }
@@ -66,8 +79,8 @@ export function describePairs(effect: DistributionEffect): string {
   return `Out of 100 random pairs of one woman and one man, the ${GROUP_NOUN[leading].one} ${comparative} ${pairs[leading]} times and ${rest}.`;
 }
 
-export function describeOverlap(d: number, varianceRatio = 1): string {
-  return `Their two distributions overlap by ${formatOverlap(overlapCoefficient(d, varianceRatio))}.`;
+export function describeOverlap(d: number, sdRatio = 1): string {
+  return `Their two distributions overlap by ${formatOverlap(overlapCoefficient(d, sdRatio))}.`;
 }
 
 export function describeAverage(effect: DistributionEffect): string {
@@ -91,8 +104,8 @@ export function describeGap(effect: GapEffect): string {
   return `${effect.measure}: ${formatDecimal(effect.women)} ${effect.unit} for women, ${formatDecimal(effect.men)} for men.`;
 }
 
-export function describeTail(d: number, threshold: number, varianceRatio = 1): string {
-  const tail = compareTails(d, threshold, varianceRatio);
+export function describeTail(d: number, threshold: number, sdRatio = 1): string {
+  const tail = compareTails(d, threshold, sdRatio);
   const shares = `Beyond this line sit ${formatShare(tail.women)} of women and ${formatShare(tail.men)} of men`;
   if (tail.ratio < 1.05) return `${shares}: an even split.`;
   const leading = GROUP_NOUN[tail.leading];
@@ -119,10 +132,11 @@ function ratioStat(women: number, men: number): { value: string; leading: Group 
 export function summarize(study: Study): PlainSummary {
   const { effect } = study;
   if (effect.kind === 'distribution') {
-    const overlap = overlapCoefficient(effect.d, effect.varianceRatio ?? 1);
+    const overlap = overlapCoefficient(effect.d, effect.sdRatio ?? 1);
     return {
       translation:
-        study.translation ?? `${describePairs(effect)} ${describeOverlap(effect.d, effect.varianceRatio)}`,
+        study.translation ??
+        `${describePairs(effect)} ${describeOverlap(effect.d, effect.sdRatio)}`,
       statValue: formatOverlap(overlap),
       statLabel: 'overlap',
     };
@@ -132,7 +146,7 @@ export function summarize(study: Study): PlainSummary {
     return {
       translation: study.translation ?? describeRate(effect),
       statValue: stat.value,
-      statLabel: `as common among ${stat.leading}`,
+      statLabel: `more in ${stat.leading}`,
     };
   }
   if (effect.composition) {
@@ -147,6 +161,6 @@ export function summarize(study: Study): PlainSummary {
   return {
     translation: study.translation ?? describeGap(effect),
     statValue: stat.value,
-    statLabel: `higher for ${stat.leading}`,
+    statLabel: `more for ${stat.leading}`,
   };
 }
