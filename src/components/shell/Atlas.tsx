@@ -11,6 +11,9 @@ import { StoreSeed } from './StoreSeed';
 const ClaimsSection = dynamic(() =>
   import('@/components/claims/ClaimsSection').then((module) => module.ClaimsSection),
 );
+const CombineSection = dynamic(() =>
+  import('@/components/editorial/CombineSection').then((module) => module.CombineSection),
+);
 const MosaicSection = dynamic(() =>
   import('@/components/editorial/MosaicSection').then((module) => module.MosaicSection),
 );
@@ -37,6 +40,7 @@ export function Atlas({ studyId }: { studyId: string }) {
         <div className="pointer-events-auto">
           <StudyExplorer />
           <ClaimsSection />
+          <CombineSection />
           <MosaicSection />
           <RhythmSection />
           <EmpathyTranslator />
