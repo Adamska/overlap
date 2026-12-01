@@ -8,6 +8,9 @@ import { SiteFooter } from './SiteFooter';
 import { SiteNav } from './SiteNav';
 import { StoreSeed } from './StoreSeed';
 
+const ClaimsSection = dynamic(() =>
+  import('@/components/claims/ClaimsSection').then((module) => module.ClaimsSection),
+);
 const MosaicSection = dynamic(() =>
   import('@/components/editorial/MosaicSection').then((module) => module.MosaicSection),
 );
@@ -33,6 +36,7 @@ export function Atlas({ studyId }: { studyId: string }) {
         <HeroScrollytelling />
         <div className="pointer-events-auto">
           <StudyExplorer />
+          <ClaimsSection />
           <MosaicSection />
           <RhythmSection />
           <EmpathyTranslator />
