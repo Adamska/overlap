@@ -9,10 +9,11 @@ import { overlapCoefficient } from '@/engine/statistics';
 import { useSectionFocus } from '@/hooks/useSectionFocus';
 import { useStageAnchor } from '@/hooks/useStageAnchor';
 import { useOverlapStore } from '@/store/useOverlapStore';
-import { scrollToId } from '../shell/SmoothScroll';
+import { scrollToId } from '../shell/scroll';
 import { NumberTicker } from '../ui/NumberTicker';
 
 const TITLE = 'Overlap';
+const HERO_MARGINS = { top: 56, right: 0, bottom: 24, left: 0 };
 const LAST_STEP = HERO_STEPS.length - 1;
 
 export function HeroScrollytelling() {
@@ -20,7 +21,7 @@ export function HeroScrollytelling() {
   const stage = useRef<HTMLDivElement>(null);
   const heroStep = useOverlapStore((state) => state.heroStep);
   useSectionFocus(section, 'hero');
-  useStageAnchor(stage, 'hero');
+  useStageAnchor(stage, 'hero', HERO_MARGINS);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -76,8 +77,16 @@ export function HeroScrollytelling() {
   const intro = heroStep === 0;
 
   return (
-    <section ref={section} id="top" className="relative h-[440vh]">
+    <section ref={section} id="top" className="pointer-events-none relative h-[300vh]">
+      <div id="hero-steps" className="absolute top-[100vh]" aria-hidden />
       <div className="sticky top-0 h-screen overflow-hidden">
+        <button
+          type="button"
+          onClick={() => scrollToId('atlas')}
+          className="pointer-events-auto absolute right-6 bottom-8 z-10 rounded-full border border-white/15 px-4 py-2 text-[12px] text-alabaster/75 transition-colors hover:border-white/35 hover:text-alabaster lg:right-12"
+        >
+          Skip to the atlas
+        </button>
         <div
           className={`absolute inset-0 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-700 ${
             intro ? 'opacity-100' : 'pointer-events-none opacity-0'
@@ -99,8 +108,8 @@ export function HeroScrollytelling() {
           <button
             type="button"
             data-intro
-            onClick={() => scrollToId('atlas')}
-            className="eyebrow absolute bottom-10 flex flex-col items-center gap-3 text-alabaster/60 transition-colors hover:text-alabaster"
+            onClick={() => scrollToId('hero-steps')}
+            className="eyebrow pointer-events-auto absolute bottom-10 flex flex-col items-center gap-3 text-alabaster/70 transition-colors hover:text-alabaster"
           >
             Scroll to begin
             <span className="h-10 w-px animate-pulse bg-alabaster/50" />
@@ -135,7 +144,7 @@ export function HeroScrollytelling() {
               </span>
             </div>
             {source && (
-              <p data-line className="mt-5 text-[11px] text-alabaster/40">
+              <p data-line className="mt-5 text-[12px] text-alabaster/65">
                 {source.authors.split(',')[0]} et al., {source.year} ·{' '}
                 {source.journal.split(',')[0]}
               </p>

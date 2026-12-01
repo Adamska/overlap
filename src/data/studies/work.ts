@@ -21,9 +21,9 @@ export const workStudies: Study[] = [
     effectNote:
       'The long-run child penalty was 19.4% at year ten, so mothers are shown at 81 against an index of 100 for the earnings path without a child. Fathers were essentially unaffected.',
     etiology: {
-      biology: 10,
-      culture: 45,
-      structure: 45,
+      biology: 'minor',
+      culture: 'partial',
+      structure: 'partial',
       rationale: {
         biology:
           'Pregnancy, birth and breastfeeding explain months, not a gap that is intact a decade later. Adoptive mothers show similar penalties (Kleven, Landais & Søgaard, 2021).',
@@ -67,9 +67,9 @@ export const workStudies: Study[] = [
     effectNote:
       'Mean annual earnings in 2006 dollars. In log terms the male advantage was 30 points at five years and almost 60 points at ten to sixteen years.',
     etiology: {
-      biology: 5,
-      culture: 40,
-      structure: 55,
+      biology: 'none',
+      culture: 'partial',
+      structure: 'major',
       rationale: {
         biology:
           'Nothing about ability: the women and men here had near-identical qualifications and starting pay.',
@@ -123,9 +123,9 @@ export const workStudies: Study[] = [
     effectNote:
       'Unweighted averages for people aged 15 to 64. The paper states women devote 4.7 hours, 2.5 more than men; the average gap is given as 2 hours 28 minutes.',
     etiology: {
-      biology: 5,
-      culture: 55,
-      structure: 40,
+      biology: 'none',
+      culture: 'major',
+      structure: 'partial',
       rationale: {
         biology: 'Beyond birth and breastfeeding, nothing biological assigns laundry.',
         culture:

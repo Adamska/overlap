@@ -8,6 +8,7 @@ import { useOverlapStore } from '@/store/useOverlapStore';
 import type { Study } from '@/types/atlas';
 import { BiosocialBalanceBar } from '../viz/BiosocialBalanceBar';
 import { EvidenceBadges } from './EvidenceBadges';
+import { ShareActions } from './ShareActions';
 import { StudyStage } from './StudyStage';
 
 export function StudyPanel({ study }: { study: Study }) {
@@ -47,8 +48,8 @@ export function StudyPanel({ study }: { study: Study }) {
 
       <div className="grid gap-10 xl:grid-cols-2">
         <div data-reveal className="flex flex-col gap-6">
-          <p className="text-[15px] leading-relaxed text-alabaster/75">{study.context}</p>
-          <p className="border-l border-white/20 pl-4 text-[14px] leading-relaxed text-alabaster/60">
+          <p className="text-[15px] leading-relaxed text-alabaster/85">{study.context}</p>
+          <p className="border-l border-white/20 pl-4 text-[14px] leading-relaxed text-alabaster/75">
             <span className="eyebrow mb-1 block">Keep in mind</span>
             {study.caveat}
           </p>
@@ -61,6 +62,7 @@ export function StudyPanel({ study }: { study: Study }) {
             <span className="h-px w-8 bg-alabaster/40 transition-all duration-500 ease-atelier group-hover:w-14 group-hover:bg-alabaster" />
             Read the source and its limits
           </button>
+          <ShareActions study={study} />
         </div>
         <div data-reveal>
           {study.etiology ? (

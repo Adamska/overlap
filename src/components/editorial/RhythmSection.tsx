@@ -2,9 +2,10 @@
 
 import { useRef, type ReactNode } from 'react';
 import { useSectionFocus } from '@/hooks/useSectionFocus';
-import { ChronobiologyDial } from '../viz/ChronobiologyDial';
-import { ClearanceDecayCurve } from '../viz/ClearanceDecayCurve';
-import { ThermalComfortSlider } from '../viz/ThermalComfortSlider';
+import { ClockDrift } from '../viz/ClockDrift';
+import { CycleBar } from '../viz/CycleBar';
+import { MorningAfter } from '../viz/MorningAfter';
+import { TemperatureEffect } from '../viz/TemperatureEffect';
 
 interface PanelProps {
   eyebrow: string;
@@ -19,9 +20,9 @@ function Panel({ eyebrow, title, takeaway, source, children }: PanelProps) {
     <article className="hairline flex flex-col rounded-sm bg-basalt/90 p-6 lg:p-9">
       <p className="eyebrow mb-3">{eyebrow}</p>
       <h3 className="font-display text-3xl leading-tight text-balance lg:text-4xl">{title}</h3>
-      <p className="mt-3 mb-8 max-w-xl text-[15px] leading-relaxed text-alabaster/70">{takeaway}</p>
+      <p className="mt-3 mb-8 max-w-xl text-[15px] leading-relaxed text-alabaster/80">{takeaway}</p>
       {children}
-      <p className="mt-6 border-t border-white/8 pt-4 text-[11px] leading-relaxed text-alabaster/40">
+      <p className="mt-6 border-t border-white/8 pt-4 text-[12px] leading-relaxed text-alabaster/60">
         {source}
       </p>
     </article>
@@ -33,48 +34,47 @@ export function RhythmSection() {
   useSectionFocus(section, 'ambient');
 
   return (
-    <section
-      ref={section}
-      id="rhythms"
-      className="relative mx-auto max-w-[1440px] scroll-mt-10 px-6 py-32 lg:px-12"
-    >
+    <section ref={section} id="rhythms" className="relative mx-auto max-w-[1440px] scroll-mt-10 px-6 py-32 lg:px-12">
       <header className="mb-14 max-w-3xl">
         <p className="eyebrow mb-5">Rhythms and thresholds</p>
         <h2 className="font-display text-5xl leading-[1.04] text-balance lg:text-7xl">
           Two clocks, one thermostat, one pill.
         </h2>
-        <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-alabaster/70">
-          Some differences are easier to feel than to chart. Move the dials and watch where the two
-          lines part company, and where they never do.
+        <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-alabaster/80">
+          Three differences you can feel in a normal week, drawn only from the published figures.
         </p>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <Panel
-          eyebrow="The chronobiology dial"
-          title="Everyone runs on a daily clock. Half of us run a monthly one as well."
-          takeaway="The inner ring is one day, and both sexes ride it almost identically. The outer ring is one menstrual cycle: it lifts women’s temperature by a few tenths of a degree in its second half and has no counterpart in men."
-          source="Stylised curves after Baker & Driver (2007), Sleep Medicine, and Duffy et al. (2011), PNAS. Twenty-eight days is a convention: measured cycles average 29.3 days and only 13% last exactly 28 (Bull et al., 2019, npj Digital Medicine)."
+          eyebrow="The body clock"
+          title="Without daylight, the average woman’s clock drifts more slowly."
+          takeaway="Each thin hand is one person, from fastest to slowest clock in their group; the bold hands are the averages. Women’s internal day averages 24 h 05 min, men’s 24 h 11 min. Watch how quickly the spread inside each group outgrows the gap between them."
+          source="Duffy et al. (2011), PNAS: 52 women and 105 men studied without time cues. Cycle figures: Bull et al. (2019), npj Digital Medicine, 612,613 cycles."
         >
-          <ChronobiologyDial />
+          <ClockDrift />
+          <div className="mt-8 border-t border-white/8 pt-6">
+            <p className="eyebrow mb-3">The monthly clock</p>
+            <CycleBar />
+          </div>
         </Panel>
 
         <div className="flex flex-col gap-8">
           <Panel
             eyebrow="The office thermostat"
-            title="The ideal temperature is shared. The tolerance is not."
-            takeaway="Slide the room colder or warmer. Both groups are most comfortable at the same point, but women’s discomfort climbs faster on either side."
-            source="Karjalainen (2012), Indoor Air; Kingma & van Marken Lichtenbelt (2015), Nature Climate Change. In one experiment each extra degree raised women’s maths scores by 1.76% (Chang & Kajackaite, 2019, PLOS ONE)."
+            title="A warmer room helped women’s scores. Men’s barely moved."
+            takeaway="In a Berlin experiment, 543 students sat tests in rooms between 16 and 33 °C. Pooling many studies, women are also 1.74 times as likely as men to call a given room uncomfortable."
+            source="Chang & Kajackaite (2019), PLOS ONE; Karjalainen (2012), Indoor Air."
           >
-            <ThermalComfortSlider />
+            <TemperatureEffect />
           </Panel>
           <Panel
             eyebrow="The morning after"
             title="Same pill, same dose, different morning."
-            takeaway="Drag through the night to follow a sleeping pill leaving the blood. At eight hours, one woman in seven is still over the line for safe driving. Halve the dose and almost no one is."
-            source="Farkas, Unger & Temple (2013), New England Journal of Medicine; Greenblatt et al. (2014), Journal of Clinical Pharmacology."
+            takeaway="The same sleeping pill lingers longer in women. These are the measured shares that led the US regulator to change the label."
+            source="FDA Drug Safety Communication (2013), summarised in Farkas, Unger & Temple (2013), New England Journal of Medicine."
           >
-            <ClearanceDecayCurve />
+            <MorningAfter />
           </Panel>
         </div>
       </div>

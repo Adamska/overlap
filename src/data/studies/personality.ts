@@ -58,9 +58,9 @@ export const personalityStudies: Study[] = [
     },
     effectNote: 'Mean effect size across the 55 national samples, as reported for neuroticism.',
     etiology: {
-      biology: 40,
-      culture: 35,
-      structure: 25,
+      biology: 'partial',
+      culture: 'partial',
+      structure: 'partial',
       rationale: {
         biology:
           'The difference shows up in very different societies and widens around puberty, which points to some biological contribution.',
@@ -108,9 +108,9 @@ export const personalityStudies: Study[] = [
     effectNote:
       'Effect size reported for the Agreeableness domain; aspect-level values are from the same table.',
     etiology: {
-      biology: 35,
-      culture: 45,
-      structure: 20,
+      biology: 'partial',
+      culture: 'partial',
+      structure: 'minor',
       rationale: {
         biology:
           'Differences in nurturance appear across cultures and in other primates, consistent with some inherited component.',
@@ -156,9 +156,9 @@ export const personalityStudies: Study[] = [
     },
     effectNote: 'Effect size reported for the Things–People dimension.',
     etiology: {
-      biology: 40,
-      culture: 40,
-      structure: 20,
+      biology: 'partial',
+      culture: 'partial',
+      structure: 'minor',
       rationale: {
         biology:
           'Play preferences diverge in infancy and shift with prenatal hormone exposure, which suggests an early push that later choices build on.',

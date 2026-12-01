@@ -12,7 +12,7 @@ export const HERO_STEPS: readonly HeroStep[] = [
   {
     eyebrow: 'An atlas of women, men and the ground they share',
     title: 'Overlap',
-    body: 'Each cluster of light is one peer-reviewed study: gold for women, verdigris for men. Where the two fuse into pearl, the groups are almost impossible to tell apart.',
+    body: 'Each cluster of light is one peer-reviewed study: gold for women, verdigris for men, pearl where the two cannot be told apart. Hover a cluster to name it, click to open it.',
     studyId: null,
   },
   {

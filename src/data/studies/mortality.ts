@@ -21,9 +21,9 @@ export const mortalityStudies: Study[] = [
     effectNote:
       'Share computed from the published tables: 538,852 of the 745,194 attributable deaths were among men.',
     etiology: {
-      biology: 15,
-      culture: 35,
-      structure: 50,
+      biology: 'minor',
+      culture: 'partial',
+      structure: 'major',
       rationale: {
         biology:
           'Men develop cardiovascular disease seven to ten years earlier than women on average.',
@@ -68,9 +68,9 @@ export const mortalityStudies: Study[] = [
     effectNote:
       'Life expectancy at birth during the crisis. The female advantage across the seven populations ranged from 0.55 years (freed slaves in Liberia) to 3.70 years (Ireland).',
     etiology: {
-      biology: 60,
-      culture: 20,
-      structure: 20,
+      biology: 'major',
+      culture: 'minor',
+      structure: 'minor',
       rationale: {
         biology:
           'Newborn girls survived better than newborn boys under the same conditions, at an age when behaviour cannot differ.',

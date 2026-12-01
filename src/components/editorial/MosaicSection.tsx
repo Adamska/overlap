@@ -80,7 +80,7 @@ export function MosaicSection() {
             <div>
               <dd className="text-5xl leading-none">
                 <NumberTicker value={ownSide} />
-                <span className="tabular text-2xl text-alabaster/40">
+                <span className="tabular text-2xl text-alabaster/60">
                   {' '}
                   / {MOSAIC_TRAITS.length}
                 </span>
@@ -128,7 +128,7 @@ export function MosaicSection() {
             </ul>
           </div>
 
-          <p className="mt-8 max-w-xl text-[11px] leading-relaxed text-alabaster/40">
+          <p className="mt-8 max-w-xl text-[11px] leading-relaxed text-alabaster/60">
             The idea comes from Joel et al. (2015), PNAS, who found that brains and behaviour
             profiles consistently at one end were rare and mixtures the norm. It is contested: Del
             Giudice et al. (2016), PNAS, showed that the same data still classify sex correctly 69

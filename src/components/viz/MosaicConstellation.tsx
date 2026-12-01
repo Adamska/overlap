@@ -68,7 +68,7 @@ export function MosaicConstellation({ profile, traits }: MosaicConstellationProp
                 x={labelX}
                 y={labelY + 4}
                 textAnchor={anchor}
-                className="text-[10.5px]"
+                className="text-[11.5px]"
                 fill="rgba(243,241,236,0.62)"
               >
                 {trait.label}

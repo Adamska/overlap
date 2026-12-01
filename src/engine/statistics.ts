@@ -88,6 +88,18 @@ export function curvePair(d: number, sdRatio = 1): CurvePair {
 }
 
 /**
+ * Horizontal half-range and tallest density of a curve pair, shared by every view that draws
+ * the two curves so that SVG strokes and WebGL particles land on the same pixels.
+ */
+export function curveFrame(d: number, sdRatio = 1): { limit: number; peak: number } {
+  const pair = curvePair(d, sdRatio);
+  return {
+    limit: 3.5 + Math.abs(d) / 2,
+    peak: normalPdf(0, 0, Math.min(pair.women.sd, pair.men.sd)),
+  };
+}
+
+/**
  * Overlapping coefficient OVL = ∫ min(f, g) dx.
  * For equal variances this reduces to OVL = 2 Φ(−|d| / 2).
  */
@@ -157,6 +169,24 @@ export function latentDifference(women: number, men: number): { d: number; thres
   const zMen = normalQuantile(clamp(men));
   const d = zWomen - zMen;
   return { d, threshold: d / 2 - zWomen };
+}
+
+/**
+ * Separation across several independent traits. With unit variances and no correlation the
+ * Mahalanobis distance is D = √(Σ dᵢ²); overlap is 2 Φ(−D / 2) and the share of people a
+ * best-possible rule would sort into the right group is Φ(D / 2).
+ */
+export function combinedSeparation(effects: readonly number[]): {
+  distance: number;
+  overlap: number;
+  accuracy: number;
+} {
+  const distance = Math.sqrt(effects.reduce((sum, d) => sum + d * d, 0));
+  return {
+    distance,
+    overlap: 2 * normalCdf(-distance / 2),
+    accuracy: normalCdf(distance / 2),
+  };
 }
 
 /** Bins follow Hyde (2005): ≤0.10 close to zero, ≤0.35 small, ≤0.65 moderate, ≤1.00 large. */

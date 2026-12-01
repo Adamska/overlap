@@ -35,6 +35,11 @@ export class Spring {
     return this.value;
   }
 
+  /** True once both the offset from the target and the velocity are negligible. */
+  get resting(): boolean {
+    return Math.abs(this.value - this.target) < 1e-4 && Math.abs(this.velocity) < 1e-4;
+  }
+
   snap(value: number): void {
     this.value = value;
     this.target = value;

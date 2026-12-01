@@ -2,34 +2,32 @@
 
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo } from 'react';
-import { AdditiveBlending, Color, ShaderMaterial, Vector2 } from 'three';
+import { AdditiveBlending, Color, ShaderMaterial, Vector3 } from 'three';
 import { MOSAIC_TRAITS } from '@/data/mosaicTraits';
-import { CONTINUUM_EFFECTS } from '@/data/studies';
+import { CONTINUUM } from '@/data/studies';
 import fragmentShader from '@/shaders/distribution.frag';
 import vertexShader from '@/shaders/distribution.vert';
 import { PALETTE } from '@/theme/palette';
-import { fieldMotion } from './fieldMotion';
+import { fieldMotion, sceneClock } from './fieldMotion';
 import { buildFieldAttributes } from './particleLayout';
+import { REFERENCE_COUNT } from './sceneUnits';
 
 interface ParticleFieldProps {
   /** Instances allocated on the GPU. */
   count: number;
   /** Instances actually drawn; lowered when the frame rate drops. */
   drawn: number;
-  /** Icosahedron subdivision level of each micro-sphere. */
-  detail: number;
 }
 
-const BASE_RADIUS = 0.072;
-const REFERENCE_COUNT = 4000;
+const CLUSTER_EFFECTS = CONTINUUM.map((entry) => entry.d);
 const LANE_EFFECTS = MOSAIC_TRAITS.map((trait) => trait.d);
 
 /** Keeps the display-encoded components, because the shader blends light in display space. */
 const displayColor = (hex: string): Color => new Color(hex).convertLinearToSRGB();
 
-export function ParticleField({ count, drawn, detail }: ParticleFieldProps) {
+export function ParticleField({ count, drawn }: ParticleFieldProps) {
   const attributes = useMemo(
-    () => buildFieldAttributes(count, CONTINUUM_EFFECTS, LANE_EFFECTS),
+    () => buildFieldAttributes(count, CLUSTER_EFFECTS, LANE_EFFECTS),
     [count],
   );
 
@@ -38,14 +36,15 @@ export function ParticleField({ count, drawn, detail }: ParticleFieldProps) {
       uTime: { value: 0 },
       uCurve: { value: 0 },
       uMosaic: { value: 0 },
-      uPillar: { value: 0 },
+      uCombine: { value: 0 },
       uEffect: { value: 0 },
       uSpreadRatio: { value: 1 },
       uThreshold: { value: 1.5 },
       uTail: { value: 0 },
-      uHeights: { value: new Vector2(1, 1) },
       uDim: { value: 1 },
-      uSize: { value: BASE_RADIUS },
+      uSprite: { value: 0.05 },
+      uAxes: { value: new Vector3(1, 0, 0) },
+      uTraitEffects: { value: new Vector3() },
       uGold: { value: displayColor(PALETTE.gold) },
       uVerdigris: { value: displayColor(PALETTE.verdigris) },
       uPearl: { value: displayColor(PALETTE.pearl) },
@@ -71,36 +70,38 @@ export function ParticleField({ count, drawn, detail }: ParticleFieldProps) {
 
   useEffect(() => () => material.dispose(), [material]);
 
-  useFrame((state) => {
+  useFrame(() => {
     const motion = fieldMotion;
-    uniforms.uTime.value = state.clock.elapsedTime;
+    uniforms.uTime.value = sceneClock.time;
     uniforms.uCurve.value = motion.curve.value;
     uniforms.uMosaic.value = motion.mosaic.value;
-    uniforms.uPillar.value = motion.pillar.value;
+    uniforms.uCombine.value = motion.combine.value;
     uniforms.uEffect.value = motion.effect.value;
     uniforms.uSpreadRatio.value = motion.spreadRatio.value;
     uniforms.uThreshold.value = motion.threshold.value;
     uniforms.uTail.value = motion.tail.value;
-    uniforms.uHeights.value.set(motion.heightWomen.value, motion.heightMen.value);
     uniforms.uDim.value = motion.dim.value;
-    // Fewer spheres are drawn larger so total emitted light, ∝ n·r², stays constant.
-    uniforms.uSize.value = BASE_RADIUS * Math.sqrt(REFERENCE_COUNT / drawn);
+    uniforms.uAxes.value.set(1, motion.axisY.value, motion.axisZ.value);
+    uniforms.uTraitEffects.value.set(motion.traitX.value, motion.traitY.value, motion.traitZ.value);
+    // Fewer sprites are drawn larger so total emitted light, ∝ n·r², stays constant.
+    uniforms.uSprite.value = motion.sprite.value * Math.sqrt(REFERENCE_COUNT / drawn);
   });
 
   return (
     <instancedMesh
-      key={`${count}-${detail}`}
+      key={count}
       args={[undefined, undefined, count]}
       count={drawn}
       frustumCulled={false}
     >
-      <icosahedronGeometry args={[1, detail]}>
+      <planeGeometry args={[1, 1]}>
         <instancedBufferAttribute attach="attributes-aSeed" args={[attributes.seed, 4]} />
         <instancedBufferAttribute attach="attributes-aCore" args={[attributes.core, 2]} />
         <instancedBufferAttribute attach="attributes-aGalaxy" args={[attributes.galaxy, 4]} />
         <instancedBufferAttribute attach="attributes-aMosaic" args={[attributes.mosaic, 3]} />
         <instancedBufferAttribute attach="attributes-aShared" args={[attributes.shared, 2]} />
-      </icosahedronGeometry>
+        <instancedBufferAttribute attach="attributes-aTriad" args={[attributes.triad, 3]} />
+      </planeGeometry>
       <primitive object={material} attach="material" />
     </instancedMesh>
   );

@@ -10,7 +10,7 @@ function PerspectiveCard({ side, mark }: { side: Perspective; mark: string }) {
   return (
     <article className="hairline flex flex-col rounded-sm bg-basalt/90 p-6 lg:p-8">
       <header className="mb-5 flex items-baseline gap-3">
-        <span className="tabular text-[11px] text-alabaster/40">{mark}</span>
+        <span className="tabular text-[11px] text-alabaster/60">{mark}</span>
         <h4 className="font-display text-2xl leading-tight">{side.label}</h4>
       </header>
       <p className="eyebrow mb-2">What you see</p>
@@ -79,7 +79,7 @@ export function EmpathyTranslator() {
                 aria-pressed={selected}
                 onClick={() => setActiveId(entry.id)}
                 className={`flex items-baseline gap-4 border-b border-white/8 py-4 text-left transition-colors duration-500 ${
-                  selected ? 'text-alabaster' : 'text-alabaster/50 hover:text-alabaster/85'
+                  selected ? 'text-alabaster' : 'text-alabaster/65 hover:text-alabaster/85'
                 }`}
               >
                 <span className="tabular text-[11px]">0{index + 1}</span>
@@ -117,7 +117,7 @@ export function EmpathyTranslator() {
                   href={`https://doi.org/${source.doi}`}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="text-[11px] text-alabaster/50 underline decoration-white/20 underline-offset-4 transition-colors hover:text-alabaster hover:decoration-white"
+                  className="text-[11px] text-alabaster/65 underline decoration-white/20 underline-offset-4 transition-colors hover:text-alabaster hover:decoration-white"
                 >
                   {source.label}
                 </a>

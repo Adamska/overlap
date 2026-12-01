@@ -2,10 +2,26 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { studyById } from '@/data/studies';
-import { formatCount } from '@/engine/translate';
+import { gradeStudy } from '@/engine/evidence';
+import { overlapCoefficient, resolveEffect } from '@/engine/statistics';
+import { formatCount, formatOverlap } from '@/engine/translate';
+import type { Study } from '@/types/atlas';
 import { useOverlapStore } from '@/store/useOverlapStore';
 
 const doiUrl = (doi: string): string => `https://doi.org/${doi}`;
+
+/** Three common misreadings, made concrete with the finding's own numbers where possible. */
+function misreadings(study: Study): string[] {
+  const resolved = resolveEffect(study.effect);
+  const first = resolved
+    ? `An average is not a person: the two groups overlap by ${formatOverlap(overlapCoefficient(resolved.d, resolved.sdRatio))}, so knowing someone’s sex tells you little about where they stand.`
+    : 'An average is not a person: individuals vary widely around both figures.';
+  return [
+    first,
+    'A difference is not a cause: the finding describes what was measured, not why. Where the origin is disputed, the competing explanations are listed above.',
+    'A fact is not a rule: nothing here says what anyone should be, want or do.',
+  ];
+}
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -101,7 +117,7 @@ export function CitationDrawer() {
               <Row label="Where">
                 {study.citation.countries}
                 {study.weird && (
-                  <span className="mt-1 block text-alabaster/55">
+                  <span className="mt-1 block text-alabaster/65">
                     WEIRD caveat: drawn mostly from Western, educated, industrialised, rich and
                     democratic societies, so the result may not travel.
                   </span>
@@ -109,7 +125,21 @@ export function CitationDrawer() {
               </Row>
               <Row label="The figure">{study.effectNote}</Row>
               <Row label="Keep in mind">{study.caveat}</Row>
+              <Row label="Evidence">
+                {gradeStudy(study).label}. {gradeStudy(study).reason}
+              </Row>
             </dl>
+
+            <section className="mt-10">
+              <h3 className="eyebrow mb-4">How not to read this</h3>
+              <ul className="flex flex-col gap-3 text-[14px] leading-relaxed text-alabaster/80">
+                {misreadings(study).map((line) => (
+                  <li key={line} className="border-l border-white/20 pl-4">
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </section>
 
             {study.competing && (
               <section className="mt-10">
@@ -121,7 +151,7 @@ export function CitationDrawer() {
                       <p className="mt-1 text-[14px] leading-relaxed text-alabaster/70">
                         {entry.claim}
                       </p>
-                      <p className="mt-2 text-[12px] text-alabaster/50">
+                      <p className="mt-2 text-[12px] text-alabaster/65">
                         {entry.source} · <DoiLink doi={entry.doi} />
                       </p>
                     </li>

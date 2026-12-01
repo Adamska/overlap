@@ -2,7 +2,7 @@ export type Group = 'women' | 'men';
 
 export type ChapterId = 'physiology' | 'psychology' | 'society';
 
-export type ViewMode = 'sculpture' | 'curve' | 'crowd';
+export type ViewMode = 'curve' | 'crowd';
 
 export type EtiologyKey = 'biology' | 'culture' | 'structure';
 
@@ -32,11 +32,20 @@ export interface TraitAxis {
 }
 
 /** Two bell curves on a measured trait. `d` is Cohen's d, positive when women score higher. */
+/** Means and standard deviations in the measure's own units, when the source reports them. */
+export interface RealUnits {
+  symbol: string;
+  digits: number;
+  women: { mean: number; sd: number };
+  men: { mean: number; sd: number };
+}
+
 export interface DistributionEffect {
   kind: 'distribution';
   d: number;
   basis: EffectBasis;
   axis: TraitAxis;
+  units?: RealUnits;
   /** Men's standard deviation divided by women's, when the source reports unequal spread. */
   sdRatio?: number;
 }
@@ -64,11 +73,16 @@ export interface GapEffect {
 
 export type Effect = DistributionEffect | RateEffect | GapEffect;
 
+/** How much the evidence points to one kind of cause: an editorial reading, not a measurement. */
+export type DriverLevel = 'major' | 'partial' | 'minor' | 'none';
+
 export interface EtiologyWeights {
-  biology: number;
-  culture: number;
-  structure: number;
+  biology: DriverLevel;
+  culture: DriverLevel;
+  structure: DriverLevel;
   rationale: Record<EtiologyKey, string>;
+  /** Sources behind each rationale, when the sentence rests on a specific paper. */
+  sources?: Partial<Record<EtiologyKey, SourceRef[]>>;
 }
 
 export interface Citation {
@@ -94,6 +108,8 @@ export interface Study {
   id: string;
   chapter: ChapterId;
   topic: string;
+  /** Whom the sample describes; children are labelled girls and boys. */
+  population?: 'adults' | 'children';
   /** The three-second takeaway, free of jargon. */
   headline: string;
   /** Hand-written one-sentence translation; generated from the effect when omitted. */
@@ -103,6 +119,8 @@ export interface Study {
   effect: Effect;
   /** How the effect figure was obtained from the source. */
   effectNote: string;
+  /** The interval the source reports around its estimate, in words, when it reports one. */
+  uncertainty?: string;
   /** Omitted when there is no single difference whose origin could be weighed. */
   etiology?: EtiologyWeights;
   etiologyNote?: string;

@@ -1,5 +1,13 @@
+import { DATASET_VERIFIED_ON, gradeStudy } from '@/engine/evidence';
 import { formatCount } from '@/engine/translate';
 import type { Study } from '@/types/atlas';
+
+const VERIFIED_LABEL = new Date(`${DATASET_VERIFIED_ON}T12:00:00Z`).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 
 const BASIS_LABEL = {
   reported: 'Effect size reported by the authors',
@@ -19,7 +27,7 @@ function Badge({
     <li
       title={title}
       className={`rounded-full border px-3 py-1 text-[11px] whitespace-nowrap ${
-        accent ? 'border-white/30 text-alabaster' : 'border-white/10 text-alabaster/60'
+        accent ? 'border-white/30 text-alabaster' : 'border-white/12 text-alabaster/75'
       }`}
     >
       {children}
@@ -36,8 +44,12 @@ function effectBadge(study: Study): string {
 
 export function EvidenceBadges({ study }: { study: Study }) {
   const { citation } = study;
+  const grade = gradeStudy(study);
   return (
     <ul aria-label="Evidence" className="flex flex-wrap gap-2">
+      <Badge accent title={grade.reason}>
+        {grade.label}
+      </Badge>
       <Badge accent>{citation.design}</Badge>
       <Badge title={citation.sampleLabel}>
         {citation.sampleSize ? `N = ${formatCount(citation.sampleSize)}` : citation.sampleLabel}
@@ -52,6 +64,9 @@ export function EvidenceBadges({ study }: { study: Study }) {
         </Badge>
       )}
       <Badge>{effectBadge(study)}</Badge>
+      <Badge title="Every figure was checked against the published source on this date.">
+        Checked {VERIFIED_LABEL}
+      </Badge>
     </ul>
   );
 }

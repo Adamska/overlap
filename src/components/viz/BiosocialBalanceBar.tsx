@@ -1,74 +1,68 @@
-'use client';
+import type { DriverLevel, EtiologyKey, EtiologyWeights } from '@/types/atlas';
 
-import { useState } from 'react';
-import type { EtiologyKey, EtiologyWeights } from '@/types/atlas';
-
-const SEGMENTS: readonly { key: EtiologyKey; label: string; tone: string }[] = [
-  { key: 'biology', label: 'Biology', tone: 'rgba(243, 241, 236, 0.92)' },
-  { key: 'culture', label: 'Upbringing and culture', tone: 'rgba(243, 241, 236, 0.5)' },
-  { key: 'structure', label: 'Environment and structure', tone: 'rgba(243, 241, 236, 0.2)' },
+const DRIVERS: readonly { key: EtiologyKey; label: string }[] = [
+  { key: 'biology', label: 'Biology' },
+  { key: 'culture', label: 'Upbringing and culture' },
+  { key: 'structure', label: 'Environment and institutions' },
 ];
 
+const LEVELS: Record<DriverLevel, { label: string; filled: number }> = {
+  major: { label: 'Major role', filled: 3 },
+  partial: { label: 'Partial role', filled: 2 },
+  minor: { label: 'Minor role', filled: 1 },
+  none: { label: 'No clear role', filled: 0 },
+};
+
+function LevelDots({ level }: { level: DriverLevel }) {
+  const { filled } = LEVELS[level];
+  return (
+    <span className="flex gap-1" aria-hidden>
+      {[0, 1, 2].map((index) => (
+        <span
+          key={index}
+          className={`h-2 w-2 rounded-full ${index < filled ? 'bg-pearl' : 'border border-white/25'}`}
+        />
+      ))}
+    </span>
+  );
+}
+
 /**
- * A three-part bar showing where the evidence points for the origin of a difference.
- * The weights are an editorial reading of the literature, not a measured decomposition.
+ * Where the evidence points for the origin of a difference, in three plain levels. Each line
+ * says why; lines that rest on a specific paper link to it.
  */
 export function BiosocialBalanceBar({ etiology }: { etiology: EtiologyWeights }) {
-  const dominant = SEGMENTS.reduce((lead, segment) =>
-    etiology[segment.key] > etiology[lead.key] ? segment : lead,
-  );
-  const [active, setActive] = useState<EtiologyKey | null>(null);
-  const shown = active ?? dominant.key;
-
   return (
     <section aria-label="Where the difference comes from">
-      <div className="mb-2 flex items-baseline justify-between">
+      <div className="mb-4 flex items-baseline justify-between gap-4">
         <h4 className="eyebrow">Where it comes from</h4>
-        <span className="text-[11px] text-alabaster/40">editorial estimate</span>
+        <span className="text-[12px] text-alabaster/65">editorial reading of the evidence</span>
       </div>
-
-      <div
-        className="flex h-2.5 w-full gap-px overflow-hidden rounded-full"
-        onMouseLeave={() => setActive(null)}
-      >
-        {SEGMENTS.map((segment) => (
-          <button
-            key={segment.key}
-            type="button"
-            aria-label={`${segment.label}: ${etiology[segment.key]} percent`}
-            aria-pressed={shown === segment.key}
-            className="h-full transition-[flex-grow,opacity] duration-700 ease-atelier"
-            style={{
-              flexGrow: Math.max(etiology[segment.key], 0.001),
-              flexBasis: 0,
-              background: segment.tone,
-              opacity: shown === segment.key ? 1 : 0.55,
-            }}
-            onMouseEnter={() => setActive(segment.key)}
-            onFocus={() => setActive(segment.key)}
-            onBlur={() => setActive(null)}
-          />
+      <ul className="flex flex-col gap-4">
+        {DRIVERS.map(({ key, label }) => (
+          <li key={key} className="border-b border-white/8 pb-4">
+            <div className="mb-1.5 flex items-center justify-between gap-4">
+              <span className="text-[14px] text-alabaster">{label}</span>
+              <span className="flex items-center gap-2 text-[12px] text-alabaster/75">
+                {LEVELS[etiology[key]].label}
+                <LevelDots level={etiology[key]} />
+              </span>
+            </div>
+            <p className="text-[13px] leading-relaxed text-alabaster/80">{etiology.rationale[key]}</p>
+            {etiology.sources?.[key]?.map((source) => (
+              <a
+                key={source.doi}
+                href={`https://doi.org/${source.doi}`}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="mt-1 mr-3 inline-block text-[12px] text-alabaster/70 underline decoration-white/25 underline-offset-4 hover:text-alabaster"
+              >
+                {source.label}
+              </a>
+            ))}
+          </li>
         ))}
-      </div>
-
-      <div className="mt-2 flex gap-4 text-[11px]">
-        {SEGMENTS.map((segment) => (
-          <span
-            key={segment.key}
-            className={`flex items-center gap-1.5 transition-colors duration-300 ${
-              shown === segment.key ? 'text-alabaster' : 'text-alabaster/45'
-            }`}
-          >
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: segment.tone }} />
-            {segment.label}
-            <span className="tabular">{etiology[segment.key]}%</span>
-          </span>
-        ))}
-      </div>
-
-      <p className="mt-2 min-h-[3.4em] text-[13px] leading-relaxed text-alabaster/70">
-        {etiology.rationale[shown]}
-      </p>
+      </ul>
     </section>
   );
 }

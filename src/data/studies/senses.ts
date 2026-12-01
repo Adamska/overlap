@@ -22,9 +22,9 @@ export const sensesStudies: Study[] = [
     effectNote:
       'Pooled effect size for pain threshold as reported; tolerance was nearly identical at 0.57.',
     etiology: {
-      biology: 45,
-      culture: 35,
-      structure: 20,
+      biology: 'partial',
+      culture: 'partial',
+      structure: 'minor',
       rationale: {
         biology:
           'Sex hormones and partly different pain-modulating pathways contribute, and sensitivity shifts across the menstrual cycle.',
@@ -70,9 +70,9 @@ export const sensesStudies: Study[] = [
     },
     effectNote: 'Prevalence figures are reported directly for populations of European descent.',
     etiology: {
-      biology: 95,
-      culture: 0,
-      structure: 5,
+      biology: 'major',
+      culture: 'none',
+      structure: 'none',
       rationale: {
         biology:
           'The genes for the red and green cone pigments sit on the X chromosome. Men have a single copy, so one altered gene shows; women need the change on both copies.',

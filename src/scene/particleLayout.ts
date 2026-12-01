@@ -12,6 +12,15 @@ export interface FieldAttributes {
   mosaic: Float32Array;
   /** x: inside the overlap zone of its cluster, y: inside the overlap zone of its lane. */
   shared: Float32Array;
+  /** Three independent standard normal deviates, one per axis of the combined-traits cloud. */
+  triad: Float32Array;
+}
+
+export interface ClusterCenter {
+  x: number;
+  z: number;
+  /** Angular speed of the cluster's orbit, in radians per second. */
+  speed: number;
 }
 
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
@@ -19,6 +28,19 @@ const CLUSTER_UNIT = 0.15;
 const RING_INNER = 2.85;
 const RING_OUTER = 4.95;
 const PEAK_DENSITY = normalPdf(0);
+
+/** Equal-area spacing on an annulus: r = √(r₀² + t (r₁² − r₀²)), most alike studies innermost. */
+function clusterRadius(index: number, count: number): number {
+  const spread = count > 1 ? index / (count - 1) : 0;
+  return Math.sqrt(RING_INNER * RING_INNER + spread * (RING_OUTER * RING_OUTER - RING_INNER * RING_INNER));
+}
+
+/** Resting centre of one study's cluster in the continuum, before its orbit rotates it. */
+export function clusterCenter(index: number, count: number): ClusterCenter {
+  const radius = clusterRadius(index, count);
+  const theta = index * GOLDEN_ANGLE;
+  return { x: radius * Math.cos(theta), z: radius * Math.sin(theta), speed: 0.05 / (0.7 + radius * 0.4) };
+}
 
 function shuffled(length: number, random: Random): Uint32Array {
   const order = new Uint32Array(length);
@@ -40,7 +62,7 @@ const isShared = (u: number, z: number, signedGap: number): number =>
   u * normalPdf(z) <= normalPdf(z + signedGap) ? 1 : 0;
 
 /**
- * Lays out every simulated person for all three scene states. Instance slots are shuffled so any
+ * Lays out every simulated person for every scene state. Instance slots are shuffled so any
  * prefix of the buffer is an unbiased sample, which lets the renderer shed particles under load.
  */
 export function buildFieldAttributes(
@@ -61,6 +83,7 @@ export function buildFieldAttributes(
   const galaxy = new Float32Array(count * 4);
   const mosaic = new Float32Array(count * 3);
   const shared = new Float32Array(count * 2);
+  const triad = new Float32Array(count * 3);
 
   for (let q = 0; q < count; q += 1) {
     const slot = slots[q]!;
@@ -78,11 +101,7 @@ export function buildFieldAttributes(
     const cluster = person % clusters;
     const clusterEffect = clusterEffects[cluster] ?? 0;
     const zCluster = normalQuantile((Math.floor(person / clusters) + 0.5) / perCluster);
-    // Equal-area spacing on an annulus: r = √(r₀² + t (r₁² − r₀²)), most alike studies innermost.
-    const spread = clusters > 1 ? cluster / (clusters - 1) : 0;
-    const radius = Math.sqrt(
-      RING_INNER * RING_INNER + spread * (RING_OUTER * RING_OUTER - RING_INNER * RING_INNER),
-    );
+    const radius = clusterRadius(cluster, clusters);
     const theta = cluster * GOLDEN_ANGLE;
     const along = radius + (side * clusterEffect * 0.5 + zCluster) * CLUSTER_UNIT;
     const across = gaussian(random) * CLUSTER_UNIT;
@@ -99,7 +118,11 @@ export function buildFieldAttributes(
     mosaic[slot * 3 + 1] = laneY(lane) + ((u * normalPdf(zLane)) / PEAK_DENSITY) * LANE_HEIGHT;
     mosaic[slot * 3 + 2] = laneZ(lane) + side * 0.05 + (random() - 0.5) * 0.12;
     shared[slot * 2 + 1] = isShared(u, zLane, side * laneEffect);
+
+    triad[slot * 3] = gaussian(random);
+    triad[slot * 3 + 1] = gaussian(random);
+    triad[slot * 3 + 2] = gaussian(random);
   }
 
-  return { seed, core, galaxy, mosaic, shared };
+  return { seed, core, galaxy, mosaic, shared, triad };
 }

@@ -5,6 +5,7 @@ export const cultureStudies: Study[] = [
     id: 'equality-paradox',
     chapter: 'society',
     topic: 'The gender-equality paradox',
+    population: 'children',
     headline:
       'In more equal countries, fewer women choose science degrees. Why is fiercely disputed.',
     translation:
@@ -26,9 +27,9 @@ export const cultureStudies: Study[] = [
     effectNote:
       'Shares of pupils whose best subject, relative to their own average, was science. The cross-country correlation between equality and women’s relative propensity to graduate in STEM was −0.47 across 50 countries.',
     etiology: {
-      biology: 15,
-      culture: 45,
-      structure: 40,
+      biology: 'minor',
+      culture: 'partial',
+      structure: 'partial',
       rationale: {
         biology:
           'A reading advantage for girls appears in every country tested, and may tilt relative strengths before any choice is made.',
@@ -106,9 +107,9 @@ export const cultureStudies: Study[] = [
     },
     effectNote: 'Shares choosing tournament pay as reported (Fisher’s exact p = 0.002).',
     etiology: {
-      biology: 20,
-      culture: 60,
-      structure: 20,
+      biology: 'minor',
+      culture: 'major',
+      structure: 'minor',
       rationale: {
         biology:
           'Testosterone is associated with seeking status contests, which may tilt the starting point.',
@@ -157,9 +158,9 @@ export const cultureStudies: Study[] = [
     effectNote:
       'Shares choosing the competitive payment among the Khasi. The Maasai figures, 50% of men and 26% of women, mirror the pattern found in Western laboratories.',
     etiology: {
-      biology: 10,
-      culture: 70,
-      structure: 20,
+      biology: 'minor',
+      culture: 'major',
+      structure: 'minor',
       rationale: {
         biology: 'If biology fixed the direction, it could not flip between two villages.',
         culture:

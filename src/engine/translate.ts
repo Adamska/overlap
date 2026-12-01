@@ -18,10 +18,26 @@ import {
 const integer = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 const decimal = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 
-export const GROUP_NOUN: Record<Group, { one: string; many: string }> = {
-  women: { one: 'woman', many: 'women' },
-  men: { one: 'man', many: 'men' },
+export interface GroupNoun {
+  one: string;
+  many: string;
+  label: string;
+}
+
+export type GroupNouns = Record<Group, GroupNoun>;
+
+export const GROUP_NOUN: GroupNouns = {
+  women: { one: 'woman', many: 'women', label: 'Women' },
+  men: { one: 'man', many: 'men', label: 'Men' },
 };
+
+const CHILD_NOUN: GroupNouns = {
+  women: { one: 'girl', many: 'girls', label: 'Girls' },
+  men: { one: 'boy', many: 'boys', label: 'Boys' },
+};
+
+export const nounsFor = (study?: Pick<Study, 'population'>): GroupNouns =>
+  study?.population === 'children' ? CHILD_NOUN : GROUP_NOUN;
 
 export const otherGroup = (group: Group): Group => (group === 'women' ? 'men' : 'women');
 
@@ -64,19 +80,20 @@ export function crowdBase(women: number, men: number): number {
   return 100_000;
 }
 
-export function describePairs(effect: DistributionEffect): string {
+export function describePairs(effect: DistributionEffect, nouns: GroupNouns = GROUP_NOUN): string {
   const pairs = pairsOutOfHundred(effect.d);
   const { comparative } = effect.axis;
+  const opening = `Out of 100 random pairs of one ${nouns.women.one} and one ${nouns.men.one}`;
   if (pairs.women === pairs.men) {
-    return `Out of 100 random pairs of one woman and one man, it is a coin flip: the woman ${comparative} about 50 times, and so does the man.`;
+    return `${opening}, it is a coin flip: the ${nouns.women.one} ${comparative} about 50 times, and so does the ${nouns.men.one}.`;
   }
   const leading: Group = pairs.women > pairs.men ? 'women' : 'men';
   const trailing = otherGroup(leading);
   const rest =
     pairs[trailing] === 0
-      ? `the ${GROUP_NOUN[trailing].one} almost never`
-      : `the ${GROUP_NOUN[trailing].one} ${pairs[trailing]} ${pairs[trailing] === 1 ? 'time' : 'times'}`;
-  return `Out of 100 random pairs of one woman and one man, the ${GROUP_NOUN[leading].one} ${comparative} ${pairs[leading]} times and ${rest}.`;
+      ? `the ${nouns[trailing].one} almost never`
+      : `the ${nouns[trailing].one} ${pairs[trailing]} ${pairs[trailing] === 1 ? 'time' : 'times'}`;
+  return `${opening}, the ${nouns[leading].one} ${comparative} ${pairs[leading]} times and ${rest}.`;
 }
 
 export function describeOverlap(d: number, sdRatio = 1): string {
@@ -89,12 +106,12 @@ export function describeAverage(effect: DistributionEffect): string {
   return `The average ${GROUP_NOUN[leading].one} sits above ${share}% of ${GROUP_NOUN[otherGroup(leading)].many}.`;
 }
 
-export function describeRate(effect: RateEffect): string {
+export function describeRate(effect: RateEffect, nouns: GroupNouns = GROUP_NOUN): string {
   const base = crowdBase(effect.women, effect.men);
   const women = Math.round(effect.women * base);
   const men = Math.round(effect.men * base);
   const crowd = formatCount(base);
-  return `Out of ${crowd} women, ${formatCount(women)} ${effect.event}. Out of ${crowd} men, ${formatCount(men)}.`;
+  return `Out of ${crowd} ${nouns.women.many}, ${formatCount(women)} ${effect.event}. Out of ${crowd} ${nouns.men.many}, ${formatCount(men)}.`;
 }
 
 export function describeGap(effect: GapEffect): string {
@@ -104,12 +121,18 @@ export function describeGap(effect: GapEffect): string {
   return `${effect.measure}: ${formatDecimal(effect.women)} ${effect.unit} for women, ${formatDecimal(effect.men)} for men.`;
 }
 
-export function describeTail(d: number, threshold: number, sdRatio = 1): string {
+export function describeTail(
+  d: number,
+  threshold: number,
+  sdRatio = 1,
+  nouns: GroupNouns = GROUP_NOUN,
+  where = 'this line',
+): string {
   const tail = compareTails(d, threshold, sdRatio);
-  const shares = `Beyond this line sit ${formatShare(tail.women)} of women and ${formatShare(tail.men)} of men`;
+  const shares = `Beyond ${where} sit ${formatShare(tail.women)} of ${nouns.women.many} and ${formatShare(tail.men)} of ${nouns.men.many}`;
   if (tail.ratio < 1.05) return `${shares}: an even split.`;
-  const leading = GROUP_NOUN[tail.leading];
-  const other = GROUP_NOUN[otherGroup(tail.leading)];
+  const leading = nouns[tail.leading];
+  const other = nouns[otherGroup(tail.leading)];
   return `${shares}: about ${formatRatio(tail.ratio)} ${leading.many} for every ${other.one}.`;
 }
 
@@ -131,6 +154,7 @@ function ratioStat(women: number, men: number): { value: string; leading: Group 
 
 export function summarize(study: Study): PlainSummary {
   const { effect } = study;
+  const nouns = nounsFor(study);
   if (effect.kind === 'distribution') {
     const overlap = overlapCoefficient(effect.d, effect.sdRatio ?? 1);
     return {
@@ -144,9 +168,9 @@ export function summarize(study: Study): PlainSummary {
   if (effect.kind === 'rate') {
     const stat = ratioStat(effect.women, effect.men);
     return {
-      translation: study.translation ?? describeRate(effect),
+      translation: study.translation ?? describeRate(effect, nouns),
       statValue: stat.value,
-      statLabel: `more in ${stat.leading}`,
+      statLabel: `more in ${nouns[stat.leading].many}`,
     };
   }
   if (effect.composition) {
@@ -154,13 +178,13 @@ export function summarize(study: Study): PlainSummary {
     return {
       translation: study.translation ?? describeGap(effect),
       statValue: `${formatCount(Math.max(effect.women, effect.men))}%`,
-      statLabel: `are ${leading}`,
+      statLabel: `are ${nouns[leading].many}`,
     };
   }
   const stat = ratioStat(effect.women, effect.men);
   return {
     translation: study.translation ?? describeGap(effect),
     statValue: stat.value,
-    statLabel: `more for ${stat.leading}`,
+    statLabel: `more for ${nouns[stat.leading].many}`,
   };
 }

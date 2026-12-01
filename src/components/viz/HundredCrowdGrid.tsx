@@ -3,11 +3,12 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { buildCrowd, CROWD_SIZE } from '@/engine/crowdLayout';
 import { useElementSize } from '@/hooks/useElementSize';
-import { GROUP_COLOR, GROUP_LABEL, PALETTE } from '@/theme/palette';
+import type { GroupNouns } from '@/engine/translate';
+import { GROUP_COLOR, PALETTE } from '@/theme/palette';
 import type { Effect, Group } from '@/types/atlas';
 import { CrowdRenderer } from './crowdRenderer';
 
-function Swatch({ colors, children }: { colors: string[]; children: string }) {
+function Swatch({ colors, children }: { colors: string[]; children: React.ReactNode }) {
   return (
     <span className="flex items-center gap-2">
       <span className="flex -space-x-1">
@@ -20,18 +21,18 @@ function Swatch({ colors, children }: { colors: string[]; children: string }) {
   );
 }
 
-function GridHeading({ group, lit }: { group: Group; lit: number }) {
+function GridHeading({ group, lit, nouns }: { group: Group; lit: number; nouns: GroupNouns }) {
   return (
     <span className="flex flex-1 items-baseline justify-center gap-2">
       <span className="eyebrow" style={{ color: GROUP_COLOR[group] }}>
-        100 {GROUP_LABEL[group].toLowerCase()}
+        100 {nouns[group].many}
       </span>
       <span className="tabular text-sm text-alabaster">{lit < 1 ? 'fewer than 1' : lit}</span>
     </span>
   );
 }
 
-export function HundredCrowdGrid({ effect }: { effect: Effect }) {
+export function HundredCrowdGrid({ effect, nouns }: { effect: Effect; nouns: GroupNouns }) {
   const frame = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<CrowdRenderer | null>(null);
@@ -62,15 +63,16 @@ export function HundredCrowdGrid({ effect }: { effect: Effect }) {
       <div className="flex min-h-5 items-center text-[12px] text-alabaster/70">
         {layout.kind === 'rates' && effect.kind === 'rate' && (
           <>
-            <GridHeading group="women" lit={Math.round(effect.women * CROWD_SIZE)} />
-            <GridHeading group="men" lit={Math.round(effect.men * CROWD_SIZE)} />
+            <GridHeading group="women" nouns={nouns} lit={Math.round(effect.women * CROWD_SIZE)} />
+            <GridHeading group="men" nouns={nouns} lit={Math.round(effect.men * CROWD_SIZE)} />
           </>
         )}
         {layout.kind === 'mingled' && (
           <p className="w-full text-center">
-            <span className="tabular text-alabaster">{layout.pairs}</span> women share their spot
-            with a man. <span className="tabular text-alabaster">{apart}</span> women and{' '}
-            <span className="tabular text-alabaster">{apart}</span> men stand apart.
+            <span className="tabular text-alabaster">{layout.pairs}</span> {nouns.women.many} share
+            their spot with a {nouns.men.one}.{' '}
+            <span className="tabular text-alabaster">{apart}</span> {nouns.women.many} and{' '}
+            <span className="tabular text-alabaster">{apart}</span> {nouns.men.many} stand apart.
           </p>
         )}
         {layout.kind === 'composition' && effect.kind === 'gap' && (
@@ -82,21 +84,21 @@ export function HundredCrowdGrid({ effect }: { effect: Effect }) {
         <canvas
           ref={canvas}
           role="img"
-          aria-label="A crowd of two hundred dots, one hundred women and one hundred men"
+          aria-label={`A crowd of two hundred dots, one hundred ${nouns.women.many} and one hundred ${nouns.men.many}`}
           className="absolute inset-0 h-full w-full"
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] text-alabaster/55">
+      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] text-alabaster/65">
         <Swatch colors={[GROUP_COLOR.women]}>
-          {layout.kind === 'rates' ? 'a woman it applies to' : 'a woman'}
+          {layout.kind === 'rates' ? `a ${nouns.women.one} it applies to` : `a ${nouns.women.one}`}
         </Swatch>
         <Swatch colors={[GROUP_COLOR.men]}>
-          {layout.kind === 'rates' ? 'a man it applies to' : 'a man'}
+          {layout.kind === 'rates' ? `a ${nouns.men.one} it applies to` : `a ${nouns.men.one}`}
         </Swatch>
         {layout.kind === 'mingled' && (
           <Swatch colors={[GROUP_COLOR.women, PALETTE.pearl, GROUP_COLOR.men]}>
-            a woman and a man on the same spot
+            a {nouns.women.one} and a {nouns.men.one} on the same spot
           </Swatch>
         )}
       </div>

@@ -12,6 +12,7 @@ export const performanceStudies: Study[] = [
       kind: 'distribution',
       d: -0.51,
       basis: 'derived',
+      units: { symbol: 'h', digits: 2, women: { mean: 24.09, sd: 0.2 }, men: { mean: 24.19, sd: 0.19 } },
       axis: {
         label: 'Intrinsic circadian period',
         low: 'shorter day, earlier riser',
@@ -22,9 +23,9 @@ export const performanceStudies: Study[] = [
     effectNote:
       'Computed from the reported means and standard deviations: 24.09 ± 0.20 h in women and 24.19 ± 0.19 h in men.',
     etiology: {
-      biology: 85,
-      culture: 5,
-      structure: 10,
+      biology: 'major',
+      culture: 'none',
+      structure: 'minor',
       rationale: {
         biology:
           'Measured under forced desynchrony, with no time cues for weeks, so habits and schedules cannot produce the result.',
@@ -71,9 +72,9 @@ export const performanceStudies: Study[] = [
     effectNote:
       'Converted from the pooled ratio of 1.74 (95% CI 1.61–1.89) with the logistic approximation d = ln(OR) × √3 / π.',
     etiology: {
-      biology: 50,
-      culture: 15,
-      structure: 35,
+      biology: 'major',
+      culture: 'minor',
+      structure: 'partial',
       rationale: {
         biology:
           'Women on average produce less metabolic heat at rest and have cooler hands and feet. The standard comfort model may overestimate their heat production by up to 35% (Kingma & van Marken Lichtenbelt, 2015).',
@@ -110,6 +111,7 @@ export const performanceStudies: Study[] = [
       d: -2.08,
       basis: 'derived',
       sdRatio: 1.43,
+      units: { symbol: 'kg', digits: 0, women: { mean: 28.4, sd: 5.1 }, men: { mean: 41.5, sd: 7.3 } },
       axis: {
         label: 'Grip strength',
         low: 'weaker grip',
@@ -120,9 +122,9 @@ export const performanceStudies: Study[] = [
     effectNote:
       'Computed from the normative values at age 20, 41.5 kg (SD 7.3) for men and 28.4 kg (SD 5.1) for women, using the unweighted pooled SD. At the age-32 peak the same calculation gives about 2.5.',
     etiology: {
-      biology: 85,
-      culture: 10,
-      structure: 5,
+      biology: 'major',
+      culture: 'minor',
+      structure: 'none',
       rationale: {
         biology:
           'The gap opens at puberty with testosterone-driven gains in muscle mass, and it tracks forearm lean mass closely.',
@@ -166,9 +168,9 @@ export const performanceStudies: Study[] = [
     effectNote:
       'Loss of maximal voluntary knee-extensor force, reported as −38% in men and −29% in women (P = 0.006).',
     etiology: {
-      biology: 55,
-      culture: 20,
-      structure: 25,
+      biology: 'major',
+      culture: 'minor',
+      structure: 'partial',
       rationale: {
         biology:
           'On average, a larger share of women’s muscle is made of slow, fatigue-resistant fibres, and women draw more on fat for fuel, which favours long steady efforts.',

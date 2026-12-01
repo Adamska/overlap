@@ -22,9 +22,9 @@ export const distressStudies: Study[] = [
     effectNote:
       'A round figure for the largest coping differences. The meta-analysis reports its strongest effect for seeking emotional support; the published value for rumination, next in line, is 0.19 as tabulated by Hyde (2005).',
     etiology: {
-      biology: 35,
-      culture: 45,
-      structure: 20,
+      biology: 'partial',
+      culture: 'partial',
+      structure: 'minor',
       rationale: {
         biology:
           'Oxytocin, released under stress and amplified by oestrogen, promotes affiliation in animal studies. Direct evidence in humans is thinner.',
@@ -81,9 +81,9 @@ export const distressStudies: Study[] = [
     effectNote:
       'Pooled effect size for symptom scales (95% CI 0.26–0.29). For diagnoses the odds ratio was 1.95, peaking at 3.02 for ages 13 to 15.',
     etiology: {
-      biology: 35,
-      culture: 30,
-      structure: 35,
+      biology: 'partial',
+      culture: 'partial',
+      structure: 'partial',
       rationale: {
         biology: 'The gap opens at puberty in every region studied, in step with hormonal change.',
         culture:
@@ -130,9 +130,9 @@ export const distressStudies: Study[] = [
     effectNote:
       'Standardised latent mean difference for lifetime externalizing liability (women −0.378 SD relative to men). The internalizing difference was +0.445 SD.',
     etiology: {
-      biology: 35,
-      culture: 40,
-      structure: 25,
+      biology: 'partial',
+      culture: 'partial',
+      structure: 'partial',
       rationale: {
         biology:
           'Impulsivity and sensation-seeking differ modestly from childhood, and testosterone is linked to risk-taking.',

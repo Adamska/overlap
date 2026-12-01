@@ -1,75 +1,49 @@
 'use client';
 
-import { Html } from '@react-three/drei';
-import type { ReactNode } from 'react';
+import { Html, Line } from '@react-three/drei';
 import { HERO_VISUALS } from '@/data/heroSteps';
 import { MOSAIC_TRAITS } from '@/data/mosaicTraits';
-import { studyById } from '@/data/studies';
-import { resolveEffect } from '@/engine/statistics';
-import { formatDecimal } from '@/engine/translate';
+import { curvePair, normalPdf } from '@/engine/statistics';
 import { useOverlapStore } from '@/store/useOverlapStore';
 import { GROUP_COLOR, GROUP_LABEL } from '@/theme/palette';
-import type { GapEffect, Group } from '@/types/atlas';
+import type { Group } from '@/types/atlas';
 import { LANE_LABEL_X, laneY, laneZ } from './mosaicLanes';
+import { COMBINE_UNIT, RIDGE_HEIGHT } from './sceneUnits';
 
-const RIDGE_HEIGHT = 6;
-const RIDGE_BASE = 1.2;
-const PEAK_DENSITY = 1 / Math.sqrt(2 * Math.PI);
-const PILLAR_X = 1.5;
-const PILLAR_HEIGHT = 3.4;
+const AXIS_END = 3.4 * COMBINE_UNIT;
+const AXES: readonly [number, number, number][] = [
+  [1, 0, 0],
+  [0, 1, 0],
+  [0, 0, 1],
+];
 
-function GroupTag({ group, children }: { group: Group; children?: ReactNode }) {
+function GroupTag({ group }: { group: Group }) {
   return (
-    <div className="label-in pointer-events-none flex flex-col items-center gap-1 whitespace-nowrap select-none">
-      <span className="eyebrow flex items-center gap-2 text-alabaster/80">
-        <span className="h-1.5 w-1.5 rounded-full" style={{ background: GROUP_COLOR[group] }} />
-        {GROUP_LABEL[group]}
-      </span>
-      {children}
-    </div>
+    <span className="label-in eyebrow pointer-events-none flex -translate-y-full items-center gap-2 pb-3 whitespace-nowrap text-alabaster/85 select-none">
+      <span className="h-1.5 w-1.5 rounded-full" style={{ background: GROUP_COLOR[group] }} />
+      {GROUP_LABEL[group]}
+    </span>
   );
 }
 
-/**
- * Tags float just above each peak, at height φ(0) / σ × 6 − 1.2 in scene units, and are nudged
- * outward when the two peaks are too close to label apart.
- */
+/** Tags float just above each peak, at density φ(0) / σ on the ridge's vertical axis. */
 function RidgeLabels({ d, sdRatio }: { d: number; sdRatio: number }) {
-  const direction = d >= 0 ? 1 : -1;
-  const nudge = direction * Math.max(0, 1.05 - Math.abs(d) / 2);
-  const sdWomen = Math.sqrt(2 / (1 + sdRatio * sdRatio));
-  const peakY = (sd: number) => (PEAK_DENSITY / sd) * RIDGE_HEIGHT - RIDGE_BASE + 0.42;
+  const pair = curvePair(d, sdRatio);
+  const nudge = (d >= 0 ? 1 : -1) * Math.max(0, 0.9 - Math.abs(d) / 2);
   return (
     <>
-      <Html center position={[d / 2 + nudge, peakY(sdWomen), 0]} zIndexRange={[4, 0]}>
-        <GroupTag group="women" />
-      </Html>
-      <Html center position={[-d / 2 - nudge, peakY(sdRatio * sdWomen), 0]} zIndexRange={[4, 0]}>
-        <GroupTag group="men" />
-      </Html>
-    </>
-  );
-}
-
-function PillarLabels({ effect }: { effect: GapEffect }) {
-  const tallest = Math.max(effect.women, effect.men);
-  const columns: { group: Group; value: number; x: number }[] = [
-    { group: 'women', value: effect.women, x: -PILLAR_X },
-    { group: 'men', value: effect.men, x: PILLAR_X },
-  ];
-  return (
-    <>
-      {columns.map(({ group, value, x }) => (
+      {(['women', 'men'] as const).map((group) => (
         <Html
           key={group}
           center
-          position={[x, (value / tallest - 0.5) * PILLAR_HEIGHT + 0.62, 0]}
+          position={[
+            pair[group].mean + (group === 'women' ? nudge : -nudge),
+            normalPdf(0, 0, pair[group].sd) * RIDGE_HEIGHT,
+            0,
+          ]}
           zIndexRange={[4, 0]}
         >
-          <GroupTag group={group}>
-            <span className="tabular text-2xl text-alabaster">{formatDecimal(value)}</span>
-            <span className="text-[11px] text-alabaster/50">{effect.unit}</span>
-          </GroupTag>
+          <GroupTag group={group} />
         </Html>
       ))}
     </>
@@ -86,7 +60,7 @@ function LaneLabels() {
           zIndexRange={[4, 0]}
         >
           <div className="label-in pointer-events-none -translate-x-full -translate-y-1/2 pr-3 text-right whitespace-nowrap select-none">
-            <span className="text-[12px] text-alabaster/70">{trait.label}</span>
+            <span className="text-[12px] text-alabaster/75">{trait.label}</span>
           </div>
         </Html>
       ))}
@@ -94,22 +68,61 @@ function LaneLabels() {
   );
 }
 
-/** Crisp DOM labels pinned to positions inside the sculpture, so they track its motion. */
+function AxisLabels({ traitIds }: { traitIds: readonly string[] }) {
+  return (
+    <>
+      {traitIds.map((id, axis) => {
+        const direction = AXES[axis];
+        if (!direction) return null;
+        const [x, y, z] = direction;
+        return (
+          <Line
+            key={`axis-${axis}`}
+            points={[
+              [-x * AXIS_END, -y * AXIS_END, -z * AXIS_END],
+              [x * AXIS_END, y * AXIS_END, z * AXIS_END],
+            ]}
+            color="#F3F1EC"
+            transparent
+            opacity={0.28}
+            lineWidth={1}
+            depthTest={false}
+          />
+        );
+      })}
+      {traitIds.map((id, axis) => {
+        const trait = MOSAIC_TRAITS.find((entry) => entry.id === id);
+        const direction = AXES[axis];
+        if (!trait || !direction) return null;
+        const [x, y, z] = direction;
+        return (
+          <Html
+            key={`${axis}-${id}`}
+            center
+            position={[x * AXIS_END, y * AXIS_END, z * AXIS_END]}
+            zIndexRange={[4, 0]}
+          >
+            <span className="label-in pointer-events-none block rounded-sm bg-obsidian/70 px-2 py-1 text-[12px] whitespace-nowrap text-alabaster/85 select-none">
+              {trait.label} · {trait.high}
+            </span>
+          </Html>
+        );
+      })}
+    </>
+  );
+}
+
+/** Crisp DOM labels pinned to positions inside the scene, so they track its motion. */
 export function SculptureLabels() {
   const focus = useOverlapStore((state) => state.focus);
   const heroStep = useOverlapStore((state) => state.heroStep);
-  const viewMode = useOverlapStore((state) => state.viewMode);
-  const studyId = useOverlapStore((state) => state.selectedStudyId);
+  const combineTraits = useOverlapStore((state) => state.combineTraits);
 
   if (focus === 'mosaic') return <LaneLabels />;
+  if (focus === 'combine') return <AxisLabels traitIds={combineTraits} />;
   if (focus === 'hero' && heroStep > 0) {
     const visual = HERO_VISUALS[heroStep];
     return <RidgeLabels key={heroStep} d={visual?.d ?? 0} sdRatio={visual?.sdRatio ?? 1} />;
   }
-  if (focus !== 'explorer' || viewMode !== 'sculpture') return null;
-
-  const { effect } = studyById(studyId);
-  if (effect.kind === 'gap') return <PillarLabels key={studyId} effect={effect} />;
-  const resolved = resolveEffect(effect);
-  return <RidgeLabels key={studyId} d={resolved.d} sdRatio={resolved.sdRatio} />;
+  return null;
 }

@@ -63,11 +63,18 @@ export function chapterById(id: ChapterId): Chapter {
   return chapter;
 }
 
+export interface ContinuumEntry {
+  id: string;
+  d: number;
+}
+
 /**
- * Signed effect sizes of every study that can be drawn as two curves, ordered from the most
- * alike to the most different. The continuum state of the sculpture gives each one a cluster.
+ * Every study that can be drawn as two curves, ordered from the most alike to the most
+ * different. The continuum state of the sculpture gives each one a cluster.
  */
-export const CONTINUUM_EFFECTS: readonly number[] = studies
-  .map((study) => resolveEffect(study.effect)?.d)
-  .filter((d): d is number => d !== undefined)
-  .sort((a, b) => Math.abs(a) - Math.abs(b));
+export const CONTINUUM: readonly ContinuumEntry[] = studies
+  .flatMap((study) => {
+    const resolved = resolveEffect(study.effect);
+    return resolved ? [{ id: study.id, d: resolved.d }] : [];
+  })
+  .sort((a, b) => Math.abs(a.d) - Math.abs(b.d));

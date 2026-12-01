@@ -22,9 +22,9 @@ export const cognitionStudies: Study[] = [
     effectNote:
       'Upper estimate of the pooled effect for phonemic fluency (0.12–0.13 depending on the model).',
     etiology: {
-      biology: 30,
-      culture: 45,
-      structure: 25,
+      biology: 'partial',
+      culture: 'partial',
+      structure: 'partial',
       rationale: {
         biology:
           'Girls reach early language milestones a little sooner on average, hinting at a small developmental head start.',
@@ -69,9 +69,9 @@ export const cognitionStudies: Study[] = [
     },
     effectNote: 'Mean effect size across the 53 national samples.',
     etiology: {
-      biology: 45,
-      culture: 35,
-      structure: 20,
+      biology: 'partial',
+      culture: 'partial',
+      structure: 'minor',
       rationale: {
         biology:
           'The gap appears in every nation sampled and is linked in several studies to androgen exposure before birth.',
@@ -101,6 +101,7 @@ export const cognitionStudies: Study[] = [
     id: 'maths-performance',
     chapter: 'psychology',
     topic: 'Mathematics at school',
+    population: 'children',
     headline: 'In school mathematics, girls and boys score the same.',
     translation:
       'Pick one girl and one boy from the same grade at random and it is a coin flip who has the higher maths score. Their two distributions overlap by 96%.',
@@ -141,6 +142,7 @@ export const cognitionStudies: Study[] = [
     id: 'reading',
     chapter: 'psychology',
     topic: 'Reading and writing at school',
+    population: 'children',
     headline: 'Girls read and write better than boys, and the gap grows through school.',
     translation:
       'Out of 100 random pairs of one girl and one boy aged 17, the girl reads better 59 times and the boy 41 times. Their two distributions overlap by 87%.',
@@ -159,9 +161,9 @@ export const cognitionStudies: Study[] = [
     },
     effectNote: 'Effect size for reading in grade 12. Writing in the same grade was 0.55.',
     etiology: {
-      biology: 25,
-      culture: 45,
-      structure: 30,
+      biology: 'partial',
+      culture: 'partial',
+      structure: 'partial',
       rationale: {
         biology:
           'A small early advantage in language development may give girls a head start that schooling then amplifies.',

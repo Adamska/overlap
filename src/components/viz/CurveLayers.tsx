@@ -1,5 +1,5 @@
 import { normalPdf } from '@/engine/statistics';
-import { GROUP_NOUN, otherGroup } from '@/engine/translate';
+import { otherGroup, type GroupNouns } from '@/engine/translate';
 import { GROUP_COLOR, PALETTE } from '@/theme/palette';
 import type { Group } from '@/types/atlas';
 import { tailFill, type CurveGeometry } from './curveGeometry';
@@ -10,10 +10,11 @@ interface CurveLayersProps {
   geometry: CurveGeometry;
   threshold: number;
   showTail: boolean;
+  nouns: GroupNouns;
 }
 
 /** The static ink of the chart: both curves, their shared area, the tails and the two averages. */
-export function CurveLayers({ geometry, threshold, showTail }: CurveLayersProps) {
+export function CurveLayers({ geometry, threshold, showTail, nouns }: CurveLayersProps) {
   const { x, y, pair } = geometry;
   const baseline = y(0);
 
@@ -22,12 +23,12 @@ export function CurveLayers({ geometry, threshold, showTail }: CurveLayersProps)
       <defs>
         {GROUPS.map((group) => (
           <linearGradient key={group} id={`fill-${group}`} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor={GROUP_COLOR[group]} stopOpacity="0.34" />
+            <stop offset="0%" stopColor={GROUP_COLOR[group]} stopOpacity="0.18" />
             <stop offset="100%" stopColor={GROUP_COLOR[group]} stopOpacity="0.02" />
           </linearGradient>
         ))}
         <linearGradient id="fill-shared" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor={PALETTE.pearl} stopOpacity="0.5" />
+          <stop offset="0%" stopColor={PALETTE.pearl} stopOpacity="0.2" />
           <stop offset="100%" stopColor={PALETTE.pearl} stopOpacity="0.06" />
         </linearGradient>
       </defs>
@@ -69,7 +70,7 @@ export function CurveLayers({ geometry, threshold, showTail }: CurveLayersProps)
             className="eyebrow"
             fill={GROUP_COLOR[group]}
           >
-            Average {GROUP_NOUN[group].one}
+            Average {nouns[group].one}
           </text>
         </g>
       ))}

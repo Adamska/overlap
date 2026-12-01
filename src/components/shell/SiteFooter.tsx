@@ -30,7 +30,7 @@ export function SiteFooter() {
             </section>
           ))}
         </div>
-        <p className="tabular mt-16 text-[11px] text-alabaster/35">
+        <p className="tabular mt-16 text-[11px] text-alabaster/60">
           Overlap · {studies.length} peer-reviewed sources, each linked by DOI · Simulated people,
           real statistics
         </p>

@@ -23,9 +23,9 @@ export const medicineStudies: Study[] = [
     effectNote:
       'Rates are reported directly: 42.0% of women and 30.7% of men presented without chest pain.',
     etiology: {
-      biology: 45,
-      culture: 15,
-      structure: 40,
+      biology: 'partial',
+      culture: 'minor',
+      structure: 'partial',
       rationale: {
         biology:
           'Heart attacks in women more often involve small-vessel disease or plaque erosion, which can announce themselves as breathlessness, nausea or back pain rather than crushing chest pain.',
@@ -74,9 +74,9 @@ export const medicineStudies: Study[] = [
     effectNote:
       'Shares above 50 ng/mL eight hours after 10 mg immediate-release zolpidem, as stated in the FDA Drug Safety Communication of 10 January 2013 that the article summarises.',
     etiology: {
-      biology: 75,
-      culture: 5,
-      structure: 20,
+      biology: 'major',
+      culture: 'none',
+      structure: 'minor',
       rationale: {
         biology:
           'Women clear zolpidem more slowly. In a controlled crossover study, the same dose produced blood exposure 40 to 50% higher in women (Greenblatt et al., 2014).',
@@ -123,9 +123,9 @@ export const medicineStudies: Study[] = [
     effectNote:
       'Rates divide the estimated cases, 6,722,573 women and 1,789,273 men, by the 1996 US female and male populations of roughly 135 and 130 million.',
     etiology: {
-      biology: 80,
-      culture: 5,
-      structure: 15,
+      biology: 'major',
+      culture: 'none',
+      structure: 'minor',
       rationale: {
         biology:
           'The X chromosome carries many immune-related genes and oestrogens strengthen immune responses. That is protective against infection and more likely to turn against the body itself.',

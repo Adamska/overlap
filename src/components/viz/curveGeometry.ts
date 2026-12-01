@@ -1,9 +1,12 @@
 import { scaleLinear, type ScaleLinear } from 'd3-scale';
 import { area, curveMonotoneX, line } from 'd3-shape';
-import { curvePair, normalPdf, type CurvePair } from '@/engine/statistics';
+import { curveFrame, curvePair, normalPdf, type CurvePair } from '@/engine/statistics';
 import type { Group } from '@/types/atlas';
 
 export const CURVE_MARGIN = { top: 34, right: 18, bottom: 46, left: 18 } as const;
+
+/** Headroom above the taller peak, as a multiple of its height. */
+export const CURVE_HEADROOM = 1.12;
 
 const SAMPLES = 200;
 
@@ -40,13 +43,12 @@ export function buildCurveGeometry(
   height: number,
 ): CurveGeometry {
   const pair = curvePair(d, sdRatio);
-  const limit = 3.5 + Math.abs(d) / 2;
-  const peak = Math.max(normalPdf(0, 0, pair.women.sd), normalPdf(0, 0, pair.men.sd));
+  const { limit, peak } = curveFrame(d, sdRatio);
   const x = scaleLinear()
     .domain([-limit, limit])
     .range([CURVE_MARGIN.left, Math.max(width - CURVE_MARGIN.right, CURVE_MARGIN.left + 1)]);
   const y = scaleLinear()
-    .domain([0, peak * 1.12])
+    .domain([0, peak * CURVE_HEADROOM])
     .range([Math.max(height - CURVE_MARGIN.bottom, CURVE_MARGIN.top + 1), CURVE_MARGIN.top]);
 
   const samples = sample(pair, -limit, limit);
