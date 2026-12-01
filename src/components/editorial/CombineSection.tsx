@@ -10,7 +10,17 @@ import { NumberTicker } from '../ui/NumberTicker';
 
 const AXIS_NAMES = ['across', 'up', 'into the screen'] as const;
 
-function Figure({ value, suffix, decimals, label }: { value: number; suffix?: string; decimals?: number; label: string }) {
+function Figure({
+  value,
+  suffix,
+  decimals,
+  label,
+}: {
+  value: number;
+  suffix?: string;
+  decimals?: number;
+  label: string;
+}) {
   return (
     <div>
       <dd className="text-4xl leading-none text-pearl lg:text-5xl">
@@ -34,7 +44,11 @@ export function CombineSection() {
   const full = selected.length >= MAX_COMBINED_TRAITS;
 
   return (
-    <section ref={section} id="combine" className="relative mx-auto max-w-[1440px] scroll-mt-10 px-6 py-32 lg:px-12">
+    <section
+      ref={section}
+      id="combine"
+      className="relative mx-auto max-w-[1440px] scroll-mt-10 px-6 py-32 lg:px-12"
+    >
       <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>
           <p className="eyebrow mb-5">Combining traits</p>
@@ -43,9 +57,9 @@ export function CombineSection() {
           </h2>
           <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-alabaster/80">
             Each axis of the cloud is one trait from the atlas. Add a second and a third: every
-            person keeps their own scores, and the gold and verdigris clouds drift apart even
-            though each single trait still overlaps heavily. Pearl marks people whose combination
-            fits either group.
+            person keeps their own scores, and the gold and verdigris clouds drift apart even though
+            each single trait still overlaps heavily. Pearl marks people whose combination fits
+            either group.
           </p>
 
           <fieldset className="mt-8">
@@ -62,11 +76,15 @@ export function CombineSection() {
                     disabled={!active && full}
                     onClick={() => toggle(trait.id)}
                     className={`rounded-full px-4 py-1.5 text-[13px] transition-colors duration-500 disabled:cursor-not-allowed disabled:opacity-35 ${
-                      active ? 'bg-alabaster text-obsidian' : 'hairline text-alabaster/80 hover:text-alabaster'
+                      active
+                        ? 'bg-alabaster text-obsidian'
+                        : 'hairline text-alabaster/80 hover:text-alabaster'
                     }`}
                   >
                     {trait.label}
-                    {active && <span className="ml-2 text-[11px] text-obsidian/70">{AXIS_NAMES[index]}</span>}
+                    {active && (
+                      <span className="ml-2 text-[11px] text-obsidian/70">{AXIS_NAMES[index]}</span>
+                    )}
                   </button>
                 );
               })}
@@ -74,16 +92,25 @@ export function CombineSection() {
           </fieldset>
 
           <dl className="mt-10 grid grid-cols-2 gap-8 border-y border-white/8 py-8">
-            <Figure value={Math.min(overlap * 100, 99.4)} suffix="%" label="of the two groups overlap across the chosen traits" />
-            <Figure value={accuracy * 100} suffix="%" label="of people the best possible rule would sort correctly" />
+            <Figure
+              value={Math.min(overlap * 100, 99.4)}
+              suffix="%"
+              label="of the two groups overlap across the chosen traits"
+            />
+            <Figure
+              value={accuracy * 100}
+              suffix="%"
+              label="of people the best possible rule would sort correctly"
+            />
           </dl>
           <p className="mt-4 text-[13px] text-alabaster/70">
-            Combined distance D = <span className="tabular text-alabaster">{distance.toFixed(2)}</span>, the
-            square root of the sum of each trait’s squared effect size.
+            Combined distance D ={' '}
+            <span className="tabular text-alabaster">{distance.toFixed(2)}</span>, the square root
+            of the sum of each trait’s squared effect size.
           </p>
 
           <p className="mt-8 max-w-xl text-[12px] leading-relaxed text-alabaster/60">
-            This is the point Del Giudice et al. (2016, PNAS) made against the brain-mosaic idea:
+            This is the argument Del Giudice et al. (2016, PNAS) made against the brain-mosaic idea:
             traits that each overlap a lot can still sort people fairly well together. The figures
             assume the traits are independent. Real traits correlate, which can push the true
             separation either way, so treat these numbers as an illustration of the principle.

@@ -27,11 +27,19 @@ export const distressStudies: Study[] = [
       structure: 'minor',
       rationale: {
         biology:
-          'Oxytocin, released under stress and amplified by oestrogen, promotes affiliation in animal studies. Direct evidence in humans is thinner.',
+          'Oxytocin, released under stress and amplified by oestrogen, promotes affiliation in animal studies; findings in humans replicate poorly.',
         culture:
-          'Boys learn early that asking for comfort costs status. A man who copes alone is often doing what he was taught strength looks like.',
+          'Men who endorse traditional masculine norms, especially self-reliance, are less likely to seek psychological help.',
         structure:
-          "Women's friendships and family ties are more often organised around talk, so support is simply closer to hand.",
+          'Women expect more self-disclosure and intimacy from friends than men do, so talk-based support may be closer to hand.',
+      },
+      sources: {
+        biology: [
+          { label: 'Taylor et al., 2000', doi: '10.1037/0033-295X.107.3.411' },
+          { label: 'Nave, Camerer & McCullough, 2015', doi: '10.1177/1745691615600138' },
+        ],
+        culture: [{ label: 'Wong et al., 2017', doi: '10.1037/cou0000176' }],
+        structure: [{ label: 'Hall, 2011', doi: '10.1177/0265407510386192' }],
       },
     },
     citation: {
@@ -85,11 +93,20 @@ export const distressStudies: Study[] = [
       culture: 'partial',
       structure: 'partial',
       rationale: {
-        biology: 'The gap opens at puberty in every region studied, in step with hormonal change.',
+        biology:
+          'The gap emerges around puberty; in one cohort, reaching mid-puberty predicted girls’ higher depression rates better than age did.',
         culture:
-          'Girls are encouraged to notice and voice sadness and boys to mask it, so the same distress is counted in one group and missed in the other.',
+          'From childhood, girls express sadness and anxiety slightly more and boys anger slightly more, though the differences are very small.',
         structure:
-          'Women carry more of the known triggers, including sexual violence, poverty and unpaid care.',
+          'Women are more exposed to some known risk factors, notably childhood sexual abuse (18% against 7.6% worldwide) and rape.',
+      },
+      sources: {
+        biology: [{ label: 'Angold, Costello & Worthman, 1998', doi: '10.1017/S003329179700593X' }],
+        culture: [{ label: 'Chaplin & Aldao, 2013', doi: '10.1037/a0030737' }],
+        structure: [
+          { label: 'Stoltenborgh et al., 2011', doi: '10.1177/1077559511403920' },
+          { label: 'Hyde & Mezulis, 2020', doi: '10.1097/HRP.0000000000000230' },
+        ],
       },
     },
     citation: {
@@ -107,7 +124,7 @@ export const distressStudies: Study[] = [
     },
     weird: false,
     caveat:
-      'Symptom scales count sadness and worry. Distress that shows up as drinking or anger, more common in men, goes largely uncounted.',
+      'When anger, heavy drinking and risk-taking are counted as symptoms, men and women meet depression criteria at similar rates (Martin et al., 2013).',
   },
   {
     id: 'externalizing',
@@ -135,11 +152,21 @@ export const distressStudies: Study[] = [
       structure: 'partial',
       rationale: {
         biology:
-          'Impulsivity and sensation-seeking differ modestly from childhood, and testosterone is linked to risk-taking.',
+          'Men score higher on sensation-seeking, and testosterone correlates only weakly with risk-taking, about as weakly as oestradiol does.',
         culture:
-          'Anger and drinking are tolerated in men where tears are not, so the same pain is steered into different channels.',
+          'One proposed explanation is that norms tolerate anger and heavy drinking more in men, steering similar distress into different outlets.',
         structure:
-          'Men are less likely to be offered or to seek help early, and untreated distress more often ends in substance use.',
+          'Men consult doctors less often, and self-reliance norms predict less help-seeking.',
+      },
+      sources: {
+        biology: [
+          { label: 'Cross, Copping & Campbell, 2011', doi: '10.1037/a0021591' },
+          { label: 'Kurath & Mata, 2018', doi: '10.1016/j.neubiorev.2018.05.003' },
+        ],
+        structure: [
+          { label: 'Wang et al., 2013', doi: '10.1136/bmjopen-2013-003320' },
+          { label: 'Wong et al., 2017', doi: '10.1037/cou0000176' },
+        ],
       },
     },
     citation: {

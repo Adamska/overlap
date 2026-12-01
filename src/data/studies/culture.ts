@@ -11,7 +11,7 @@ export const cultureStudies: Study[] = [
     translation:
       'Science is the strongest school subject for 24 girls in every 100, and for 38 boys in every 100.',
     context:
-      'Among 472,242 fifteen-year-olds in 67 countries, girls matched or beat boys in science almost everywhere. But personal strengths differed: science was the best subject of 24% of girls and 38% of boys, while reading was the best subject of 51% of girls and 20% of boys. Countries scoring higher on gender equality showed a lower propensity of women, relative to men, to graduate in science and technology.',
+      'Among 472,242 fifteen-year-olds in 67 countries, girls matched or beat boys in science in two of every three countries. But personal strengths differed: science was the best subject of 24% of girls and 38% of boys, while reading was the best subject of 51% of girls and 20% of boys. Countries scoring higher on gender equality showed a lower propensity of women, relative to men, to graduate in science and technology.',
     effect: {
       kind: 'rate',
       women: 0.24,
@@ -32,11 +32,15 @@ export const cultureStudies: Study[] = [
       structure: 'partial',
       rationale: {
         biology:
-          'A reading advantage for girls appears in every country tested, and may tilt relative strengths before any choice is made.',
+          'Girls outread boys in every country tested, which tilts relative strengths; whether that advantage is biological is not established.',
         culture:
           'Beliefs that mathematics is for boys are, surprisingly, stronger in wealthier and more egalitarian countries.',
         structure:
-          'Where a secure life does not depend on an engineering salary, students are freer to follow what they like, whatever shaped that liking.',
+          'Stoet and Geary propose that where life does not depend on a well-paid technical job, students are freer to follow their strongest subject.',
+      },
+      sources: {
+        biology: [{ label: 'Stoet & Geary, 2013', doi: '10.1371/journal.pone.0057988' }],
+        culture: [{ label: 'Breda et al., 2020', doi: '10.1073/pnas.2008704117' }],
       },
     },
     citation: {
@@ -53,7 +57,7 @@ export const cultureStudies: Study[] = [
     },
     weird: false,
     caveat:
-      'The paper was formally corrected in 2019: its graduation measure is a ratio of propensities, not the share of women among graduates. With the plain share, critics find no paradox at all.',
+      'The paper was formally corrected in 2019: its graduation measure is a ratio of propensities, not the share of women among graduates. With the plain share of women among STEM graduates, critics found little or no association; the original authors dispute this (Stoet & Geary, 2020).',
     competing: [
       {
         lens: 'Economic freedom and relative strengths',
@@ -112,11 +116,19 @@ export const cultureStudies: Study[] = [
       structure: 'minor',
       rationale: {
         biology:
-          'Testosterone is associated with seeking status contests, which may tilt the starting point.',
+          'Testosterone is linked to dominance and status-seeking in men, but one study found no robust link with choosing competitive pay.',
         culture:
-          'The pattern reverses in a matrilineal society (see the next study), so most of it has to be learned.',
+          'The pattern reverses in a matrilineal society, and girls from single-sex schools compete as often as boys, pointing to a large learned component.',
         structure:
-          'A single-sex or team setting changes the result, which shows the design of the contest matters as much as the contestants.',
+          'Competing in two-person teams cut the gender gap in entry by two-thirds: the design of the contest matters, not just the contestants.',
+      },
+      sources: {
+        biology: [
+          { label: 'Mazur & Booth, 1998', doi: '10.1017/S0140525X98001228' },
+          { label: 'Apicella et al., 2011', doi: '10.1037/a0021979' },
+        ],
+        culture: [{ label: 'Booth & Nolen, 2012', doi: '10.1016/j.jebo.2011.07.018' }],
+        structure: [{ label: 'Healy & Pate, 2011', doi: '10.1111/j.1468-0297.2010.02409.x' }],
       },
     },
     citation: {
@@ -164,9 +176,9 @@ export const cultureStudies: Study[] = [
       rationale: {
         biology: 'If biology fixed the direction, it could not flip between two villages.',
         culture:
-          'Khasi girls grow up expecting to own, decide and inherit; Maasai girls do not. Appetite for contests follows expectation.',
+          'Khasi women inherit and control property; Maasai women do not. One interpretation is that this upbringing shapes willingness to compete.',
         structure:
-          'Who holds property decides who can afford to lose a gamble, and so who is willing to enter one.',
+          'One untested possibility is that controlling property makes a risky contest easier to enter.',
       },
     },
     citation: {

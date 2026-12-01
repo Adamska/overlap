@@ -2,104 +2,6 @@ import type { Study } from '@/types/atlas';
 
 export const performanceStudies: Study[] = [
   {
-    id: 'circadian-period',
-    chapter: 'physiology',
-    topic: 'The length of the internal day',
-    headline: "Women's body clocks run about six minutes faster.",
-    context:
-      'Kept away from daylight and clocks, each person reveals the natural length of their internal day. Women averaged 24 hours 5 minutes and men 24 hours 11 minutes, and 35% of women against 14% of men had a clock shorter than 24 hours. A faster clock asks for sleep earlier and wakes earlier.',
-    effect: {
-      kind: 'distribution',
-      d: -0.51,
-      basis: 'derived',
-      units: { symbol: 'h', digits: 2, women: { mean: 24.09, sd: 0.2 }, men: { mean: 24.19, sd: 0.19 } },
-      axis: {
-        label: 'Intrinsic circadian period',
-        low: 'shorter day, earlier riser',
-        high: 'longer day, later riser',
-        comparative: 'has the longer internal day',
-      },
-    },
-    effectNote:
-      'Computed from the reported means and standard deviations: 24.09 ± 0.20 h in women and 24.19 ± 0.19 h in men.',
-    etiology: {
-      biology: 'major',
-      culture: 'none',
-      structure: 'minor',
-      rationale: {
-        biology:
-          'Measured under forced desynchrony, with no time cues for weeks, so habits and schedules cannot produce the result.',
-        culture:
-          'Culture does not set the clock, although it decides how late evenings run and therefore how much a six-minute mismatch costs.',
-        structure:
-          'Fixed work and school start times convert a small difference in clock speed into unequal sleep debt.',
-      },
-    },
-    citation: {
-      authors: 'Duffy JF, Cain SW, Chang A-M, Phillips AJK, et al.',
-      year: 2011,
-      title:
-        'Sex difference in the near-24-hour intrinsic period of the human circadian timing system',
-      journal: 'Proceedings of the National Academy of Sciences, 108(Suppl. 3), 15602–15608',
-      doi: '10.1073/pnas.1010666108',
-      design: 'Laboratory experiment',
-      sampleSize: 157,
-      sampleLabel: '52 women and 105 men aged 18 to 74, studied as inpatients',
-      countries: 'United States',
-    },
-    weird: true,
-    caveat:
-      'Four in five people sit in the shared zone. Plenty of men are larks and plenty of women are owls.',
-  },
-  {
-    id: 'thermal-comfort',
-    chapter: 'physiology',
-    topic: 'The office thermostat',
-    headline: 'In the same room, women are more often uncomfortable with the temperature.',
-    context:
-      'Pooling laboratory and field studies, women were 1.74 times as likely as men to say a given indoor climate was unsatisfactory, especially when it was cool. Most studies found no difference in the temperature people call neutral; the difference lies in how much a deviation bothers them.',
-    effect: {
-      kind: 'distribution',
-      d: 0.31,
-      basis: 'derived',
-      axis: {
-        label: 'Dissatisfaction with indoor temperature',
-        low: 'comfortable',
-        high: 'uncomfortable',
-        comparative: 'is the less comfortable',
-      },
-    },
-    effectNote:
-      'Converted from the pooled ratio of 1.74 (95% CI 1.61–1.89) with the logistic approximation d = ln(OR) × √3 / π.',
-    etiology: {
-      biology: 'major',
-      culture: 'minor',
-      structure: 'partial',
-      rationale: {
-        biology:
-          'Women on average produce less metabolic heat at rest and have cooler hands and feet. The standard comfort model may overestimate their heat production by up to 35% (Kingma & van Marken Lichtenbelt, 2015).',
-        culture:
-          'Office dress codes differ: a suit and a summer dress are not the same insulation.',
-        structure:
-          'Building standards were calibrated in the 1960s on the metabolism of an average man, so the default setpoint suits one group better.',
-      },
-    },
-    citation: {
-      authors: 'Karjalainen S',
-      year: 2012,
-      title: 'Thermal comfort and gender: a literature review',
-      journal: 'Indoor Air, 22(2), 96–109',
-      doi: '10.1111/j.1600-0668.2011.00747.x',
-      design: 'Meta-analysis',
-      sampleSize: null,
-      sampleLabel: 'Laboratory and field studies of indoor thermal comfort',
-      countries: 'Europe, North America and East Asia',
-    },
-    weird: true,
-    caveat:
-      'The two groups overlap by nearly 90%. Individual temperature control helps more people than any single setpoint can.',
-  },
-  {
     id: 'grip-strength',
     chapter: 'physiology',
     topic: 'Grip strength',
@@ -111,7 +13,12 @@ export const performanceStudies: Study[] = [
       d: -2.08,
       basis: 'derived',
       sdRatio: 1.43,
-      units: { symbol: 'kg', digits: 0, women: { mean: 28.4, sd: 5.1 }, men: { mean: 41.5, sd: 7.3 } },
+      units: {
+        symbol: 'kg',
+        digits: 0,
+        women: { mean: 28.4, sd: 5.1 },
+        men: { mean: 41.5, sd: 7.3 },
+      },
       axis: {
         label: 'Grip strength',
         low: 'weaker grip',
@@ -124,14 +31,22 @@ export const performanceStudies: Study[] = [
     etiology: {
       biology: 'major',
       culture: 'minor',
-      structure: 'none',
+      structure: 'minor',
       rationale: {
         biology:
-          'The gap opens at puberty with testosterone-driven gains in muscle mass, and it tracks forearm lean mass closely.',
+          'The gap opens at puberty as testosterone drives muscle growth; grip tracks lean body mass, though a gap remains after allowing for it.',
         culture:
           'Training moves individuals a long way. In Leyk et al. (2007), elite female athletes averaged 444 N against 329 N for untrained women, still below the male average of 541 N.',
         structure:
-          'Tools, handles and protective gloves are usually sized for the larger hand, which widens the practical gap at work.',
+          'Protective gear is mostly designed for men: in one study most women construction workers reported ill-fitting gloves and other equipment.',
+      },
+      sources: {
+        biology: [
+          { label: 'Handelsman, Hirschberg & Bermon, 2018', doi: '10.1210/er.2018-00020' },
+          { label: 'Leyk et al., 2007', doi: '10.1007/s00421-006-0351-1' },
+        ],
+        culture: [{ label: 'Leyk et al., 2007', doi: '10.1007/s00421-006-0351-1' }],
+        structure: [{ label: 'Onyebeke et al., 2016', doi: '10.1002/ajim.22624' }],
       },
     },
     citation: {
@@ -175,9 +90,13 @@ export const performanceStudies: Study[] = [
         biology:
           'On average, a larger share of women’s muscle is made of slow, fatigue-resistant fibres, and women draw more on fat for fuel, which favours long steady efforts.',
         culture:
-          'Pacing is partly learned. Women tend to run more even splits in long races, which spares the muscles late on.',
+          'In marathons, men slow down more than women in the second half (15.6% against 11.7%), whether from physiology, decision-making or both.',
         structure:
-          'Far fewer women enter ultra-trails, so those on the start line may be an unusually well-prepared group.',
+          'Women remain a minority of ultra-trail starters; one possibility is that those who enter are an unusually well-prepared group.',
+      },
+      sources: {
+        biology: [{ label: 'Hunter, 2014', doi: '10.1111/apha.12234' }],
+        culture: [{ label: 'Deaner et al., 2015', doi: '10.1249/MSS.0000000000000432' }],
       },
     },
     citation: {
@@ -193,6 +112,6 @@ export const performanceStudies: Study[] = [
     },
     weird: true,
     caveat:
-      'Twenty runners in a single race. Men still finished faster on average: tiring less is not the same as running faster.',
+      'Twenty runners matched on relative finishing time. Tiring less is not the same as running faster.',
   },
 ];

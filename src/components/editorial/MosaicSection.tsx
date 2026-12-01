@@ -131,9 +131,9 @@ export function MosaicSection() {
           <p className="mt-8 max-w-xl text-[11px] leading-relaxed text-alabaster/60">
             The idea comes from Joel et al. (2015), PNAS, who found that brains and behaviour
             profiles consistently at one end were rare and mixtures the norm. It is contested: Del
-            Giudice et al. (2016), PNAS, showed that the same data still classify sex correctly 69
-            to 77% of the time when traits are combined. Both are true at once. Here each simulated
-            person draws independently on every trait; real traits correlate modestly.
+            Giudice et al. (2016), PNAS, argued that the method misses large, consistent differences
+            that appear when many traits are combined, as the section above shows. Here each
+            simulated person draws independently on every trait; real traits correlate modestly.
           </p>
         </div>
 

@@ -27,11 +27,22 @@ export const sensesStudies: Study[] = [
       structure: 'minor',
       rationale: {
         biology:
-          'Sex hormones and partly different pain-modulating pathways contribute, and sensitivity shifts across the menstrual cycle.',
+          'Sex hormones and partly different pain pathways, shown mostly in animals, may contribute; well-controlled studies mostly find no effect of the menstrual cycle on pain.',
         culture:
-          'Boys are more often taught to under-report pain, and men in particular report less of it when the experimenter is a woman.',
+          'Both sexes expect men to be less willing to report pain, and in one experiment men reported less pain to a female experimenter.',
         structure:
           'Laboratory pain is brief and can be stopped at will. Clinical pain, where women are over-represented, is neither.',
+      },
+      sources: {
+        biology: [
+          { label: 'Mogil, 2012', doi: '10.1038/nrn3360' },
+          { label: 'Iacovides, Avidon & Baker, 2015', doi: '10.1002/ejp.714' },
+        ],
+        culture: [
+          { label: 'Robinson et al., 2001', doi: '10.1054/jpai.2001.24551' },
+          { label: 'Levine & De Simone, 1991', doi: '10.1016/0304-3959(91)90149-R' },
+        ],
+        structure: [{ label: 'Fillingim et al., 2009', doi: '10.1016/j.jpain.2008.12.001' }],
       },
     },
     citation: {
@@ -79,6 +90,10 @@ export const sensesStudies: Study[] = [
         culture: 'Upbringing does not alter cone pigments.',
         structure:
           'Nothing in the cause, but colour-coded maps, signals and charts turn a harmless variation into a daily obstacle.',
+      },
+      sources: {
+        biology: [{ label: 'Deeb, 2005', doi: '10.1111/j.1399-0004.2004.00343.x' }],
+        structure: [{ label: 'Cole, 2004', doi: '10.1111/j.1444-0938.2004.tb05056.x' }],
       },
     },
     citation: {

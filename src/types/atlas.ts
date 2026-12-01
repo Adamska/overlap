@@ -95,6 +95,8 @@ export interface Citation {
   sampleSize: number | null;
   sampleLabel: string;
   countries: string;
+  /** Set when the source is not a peer-reviewed research article. */
+  publication?: 'working paper' | 'commentary';
 }
 
 export interface CompetingExplanation {

@@ -22,7 +22,7 @@ function PerspectiveCard({ side, mark }: { side: Perspective; mark: string }) {
         }`}
       >
         <div className="overflow-hidden">
-          <p className="eyebrow mt-6 mb-2">What is going on</p>
+          <p className="eyebrow mt-6 mb-2">One way to read it</p>
           <p className="text-[15px] leading-relaxed text-alabaster/80">{side.underneath}</p>
           <p className="eyebrow mt-6 mb-2">Try this</p>
           <p className="border-l border-pearl/50 pl-4 text-[15px] leading-relaxed text-alabaster">

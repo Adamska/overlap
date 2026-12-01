@@ -20,6 +20,13 @@ const FAIR_SAMPLE = 1_000;
  * pooling many studies and large samples; it does not judge measurement quality or bias.
  */
 export function gradeEvidence(citation: Citation): EvidenceGrade {
+  if (citation.publication) {
+    return {
+      strength: 'moderate',
+      label: 'Moderate evidence',
+      reason: `Reported in a ${citation.publication}, not a peer-reviewed research article; the figures come from large official data.`,
+    };
+  }
   if (SYNTHESES.has(citation.design)) {
     return {
       strength: 'strong',
@@ -28,14 +35,22 @@ export function gradeEvidence(citation: Citation): EvidenceGrade {
     };
   }
   const size = citation.sampleSize ?? 0;
-  if (size >= LARGE_SAMPLE || citation.design === 'Administrative data' || citation.design === 'Registry study') {
+  if (
+    size >= LARGE_SAMPLE ||
+    citation.design === 'Administrative data' ||
+    citation.design === 'Registry study'
+  ) {
     return {
       strength: 'strong',
       label: 'Strong evidence',
       reason: 'A very large sample or a full population record.',
     };
   }
-  if (size >= FAIR_SAMPLE || citation.design === 'Time-use surveys' || citation.design === 'Historical demography') {
+  if (
+    size >= FAIR_SAMPLE ||
+    citation.design === 'Time-use surveys' ||
+    citation.design === 'Historical demography'
+  ) {
     return {
       strength: 'moderate',
       label: 'Moderate evidence',

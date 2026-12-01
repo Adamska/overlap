@@ -51,6 +51,11 @@ export function EvidenceBadges({ study }: { study: Study }) {
         {grade.label}
       </Badge>
       <Badge accent>{citation.design}</Badge>
+      {citation.publication && (
+        <Badge accent title="This source has not gone through peer review as a research article.">
+          Not peer-reviewed: {citation.publication}
+        </Badge>
+      )}
       <Badge title={citation.sampleLabel}>
         {citation.sampleSize ? `N = ${formatCount(citation.sampleSize)}` : citation.sampleLabel}
       </Badge>

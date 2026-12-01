@@ -29,9 +29,14 @@ export const cognitionStudies: Study[] = [
         biology:
           'Girls reach early language milestones a little sooner on average, hinting at a small developmental head start.',
         culture:
-          'Adults talk more, and more about feelings, with daughters; practice compounds over years.',
+          'Mothers talk slightly more with daughters than with sons, and more supportively, though the differences are small.',
         structure:
-          'Reading and writing are coded as girls’ subjects in many classrooms, which shapes who invests in them.',
+          'Where teachers believe girls read better, boys’ view of their own reading is lower two years later; girls are unaffected.',
+      },
+      sources: {
+        biology: [{ label: 'Eriksson et al., 2012', doi: '10.1111/j.2044-835X.2011.02042.x' }],
+        culture: [{ label: 'Leaper, Anderson & Sanders, 1998', doi: '10.1037/0012-1649.34.1.3' }],
+        structure: [{ label: 'Retelsdorf, Schwartz & Asbrock, 2015', doi: '10.1037/a0037107' }],
       },
     },
     citation: {
@@ -47,7 +52,7 @@ export const cognitionStudies: Study[] = [
     },
     weird: true,
     caveat:
-      'At this size, 95% of the two groups overlap. The stereotype of the talkative sex rests on a difference most people could never notice.',
+      'At this size, 95% of the two groups overlap. Fluency is not talkativeness either: recorded through ordinary days, women and men both spoke about 16,000 words (Mehl et al., 2007).',
   },
   {
     id: 'mental-rotation',
@@ -74,11 +79,18 @@ export const cognitionStudies: Study[] = [
       structure: 'minor',
       rationale: {
         biology:
-          'The gap appears in every nation sampled and is linked in several studies to androgen exposure before birth.',
+          'The gap appears in every nation sampled. Girls exposed to high prenatal androgens score higher than their unaffected sisters, though studies of finger-length ratios find little link.',
         culture:
-          'Practice moves it a long way: spatial training and action video games produce large, lasting gains in both sexes.',
+          'Spatial training improves scores by about half a standard deviation with lasting effects, and ten hours of action-game play narrowed the gap in one experiment.',
         structure:
-          'Its growth with national wealth and equality fits neither a purely biological nor a purely social account, and remains unexplained.',
+          'The gap grows with wealth and equality, contrary to social role theory: both sexes score higher in richer countries, men more so. The cause remains open.',
+      },
+      sources: {
+        biology: [{ label: 'Puts et al., 2008', doi: '10.1007/s10508-007-9271-3' }],
+        culture: [
+          { label: 'Uttal et al., 2013', doi: '10.1037/a0028446' },
+          { label: 'Feng, Spence & Pratt, 2007', doi: '10.1111/j.1467-9280.2007.01990.x' },
+        ],
       },
     },
     citation: {
@@ -166,11 +178,19 @@ export const cognitionStudies: Study[] = [
       structure: 'partial',
       rationale: {
         biology:
-          'A small early advantage in language development may give girls a head start that schooling then amplifies.',
+          'Girls are slightly ahead in early language; one hypothesis is that schooling amplifies this head start.',
         culture:
-          'Reading for pleasure is seen as a girls’ pastime in many peer groups, and boys read less outside school.',
+          'Girls report more positive attitudes to reading for pleasure in print, though boys are more positive about reading for fun online.',
         structure:
-          'Classrooms reward sitting still with a text from an early age, which on average suits girls’ earlier self-regulation.',
+          'Girls show markedly more self-control from early childhood, which helps explain their better school grades, though less so their test scores.',
+      },
+      sources: {
+        biology: [{ label: 'Eriksson et al., 2012', doi: '10.1111/j.2044-835X.2011.02042.x' }],
+        culture: [{ label: 'McKenna et al., 2012', doi: '10.1002/rrq.021' }],
+        structure: [
+          { label: 'Else-Quest et al., 2006', doi: '10.1037/0033-2909.132.1.33' },
+          { label: 'Duckworth & Seligman, 2006', doi: '10.1037/0022-0663.98.1.198' },
+        ],
       },
     },
     citation: {
@@ -188,6 +208,6 @@ export const cognitionStudies: Study[] = [
     },
     weird: true,
     caveat:
-      'The reading gap is several times larger than the gap in mathematics, and attracts a fraction of the attention.',
+      'Internationally, the reading gap is about three times the maths gap, and boys trail in reading in every country tested (Stoet & Geary, 2013).',
   },
 ];

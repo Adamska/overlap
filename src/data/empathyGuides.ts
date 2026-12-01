@@ -15,7 +15,7 @@ export const empathyGuides: readonly EmpathyGuide[] = [
         looksLike:
           'You wanted company in the problem and received a three-step solution. It can land as "you handled it wrong".',
         underneath:
-          'Solving is how this person shows care: your problem has become theirs to carry. Saying nothing would feel like leaving you alone with it.',
+          'For many people, offering solutions is meant as care: they take your problem on as their own.',
         tryThis:
           'Ask one question before answering: "Do you want ideas, or do you want me to listen?"',
       },
@@ -24,18 +24,18 @@ export const empathyGuides: readonly EmpathyGuide[] = [
         looksLike:
           'They circle the same problem and wave away every suggestion. It can look as if they do not want it solved.',
         underneath:
-          'Talking is the processing. Feeling understood settles the body first; the solution usually follows, and is often their own.',
+          'Talking a problem through brings closeness and support. Sharing alone may not make the feeling fade, but being understood is valued in itself.',
         tryThis:
           'Say which you need at the start: "I don’t need a fix, I need ten minutes of your ear."',
       },
     ],
     evidence:
-      'Three studies of 738 people tested the idea that men and women live in different communication cultures. Men were only slightly more likely to give advice. Both sexes mostly offered support, and both preferred the same comforting messages.',
+      'Three studies tested the idea that men and women live in different communication cultures when comforting each other. Similarities outweighed differences, and the authors called the two-cultures idea a myth.',
     nuance:
-      'The stereotype is half true and mostly unhelpful: the authors called the two-cultures idea a myth. Fixers and listeners come in both sexes.',
+      'Fixers and listeners come in both sexes. Asking which one is wanted works for everyone.',
     sources: [
       { label: 'MacGeorge et al., 2004, Sex Roles', doi: '10.1023/B:SERS.0000015549.88984.8d' },
-      { label: 'Tamres, Janicki & Helgeson, 2002, PSPR', doi: '10.1207/S15327957PSPR0601_1' },
+      { label: 'Rimé, 2009, Emotion Review', doi: '10.1177/1754073908097189' },
     ],
   },
   {
@@ -48,7 +48,7 @@ export const empathyGuides: readonly EmpathyGuide[] = [
         looksLike:
           'A cardigan in July, a hand on the thermostat, energy that is high one week and low the next.',
         underneath:
-          'Less heat produced at rest on average, a body clock that runs a few minutes early, and for many women a monthly rhythm that lifts body temperature and lightens sleep in its second half.',
+          'Lower heat production on average, a body clock that runs slightly fast and early, and for many women a cycle that raises body temperature in its second half.',
         tryThis:
           'Name the pattern rather than defending it: "this is my low-energy week" is information, not an excuse.',
       },
@@ -57,7 +57,7 @@ export const empathyGuides: readonly EmpathyGuide[] = [
         looksLike:
           'Windows open in winter, honest puzzlement that the room is "freezing", the same energy on any day of the month.',
         underneath:
-          'More heat produced at rest and no monthly temperature swing. From where they sit the room really is comfortable.',
+          'Higher heat production on average and no monthly temperature swing. From where they sit the room really is comfortable.',
         tryThis:
           'Treat the other report as a reading from a different instrument, and split the difference by a degree or a layer.',
       },
@@ -71,6 +71,7 @@ export const empathyGuides: readonly EmpathyGuide[] = [
       { label: 'Chang & Kajackaite, 2019, PLOS ONE', doi: '10.1371/journal.pone.0216362' },
       { label: 'Bull et al., 2019, npj Digital Medicine', doi: '10.1038/s41746-019-0152-7' },
       { label: 'Duffy et al., 2011, PNAS', doi: '10.1073/pnas.1010666108' },
+      { label: 'Baker & Driver, 2007, Sleep Medicine', doi: '10.1016/j.sleep.2006.09.011' },
     ],
   },
   {
@@ -83,7 +84,7 @@ export const empathyGuides: readonly EmpathyGuide[] = [
         looksLike:
           'Wants to go through the day the moment the door closes, and reads silence as distance.',
         underneath:
-          'Contact is the regulator. Telling the story to someone trusted is what brings the stress down, so waiting feels like holding a breath.',
+          'Support from someone trusted can dampen the body’s stress response, so waiting can feel like holding a breath.',
         tryThis: 'Ask for a time, not for right now: "Can I have you at eight?"',
       },
       {
@@ -91,7 +92,7 @@ export const empathyGuides: readonly EmpathyGuide[] = [
         looksLike:
           'Goes quiet and reaches for a screen, a run or the garage. It can read as shutting you out.',
         underneath:
-          'Quiet is the regulator. The stress has to drain before words are available, and it is rarely about you.',
+          'For some people, time alone is how they calm down; withdrawing need not be about you.',
         tryThis:
           'Announce the return: "I need forty minutes, then I’m yours" turns a wall into a door.',
       },
@@ -103,6 +104,10 @@ export const empathyGuides: readonly EmpathyGuide[] = [
     sources: [
       { label: 'Taylor et al., 2000, Psychological Review', doi: '10.1037/0033-295X.107.3.411' },
       { label: 'Tamres, Janicki & Helgeson, 2002, PSPR', doi: '10.1207/S15327957PSPR0601_1' },
+      {
+        label: 'Heinrichs et al., 2003, Biological Psychiatry',
+        doi: '10.1016/S0006-3223(03)00465-7',
+      },
     ],
   },
   {
@@ -113,7 +118,7 @@ export const empathyGuides: readonly EmpathyGuide[] = [
       {
         label: 'Symptoms that miss the textbook',
         looksLike:
-          'Tired, breathless, nauseous. Nothing like the chest-clutching scene everyone has learned from films.',
+          'Breathless, nauseous, an ache between the shoulder blades: nothing like the chest-clutching scene from films.',
         underneath:
           'Two in five women having a heart attack feel no chest pain. In one emergency department, women with acute abdominal pain waited a median 65 minutes for pain relief; men waited 49.',
         tryThis:
@@ -123,7 +128,7 @@ export const empathyGuides: readonly EmpathyGuide[] = [
         label: 'Distress that hides',
         looksLike: 'Says "I’m fine", sleeps badly, drinks a little more, snaps a little faster.',
         underneath:
-          'Low mood in men surfaces more often as irritability or drinking than as sadness, so neither he nor his doctor may call it by its name.',
+          'Depressed men more often report anger, heavy drinking or risk-taking; counting these, men and women are depressed at similar rates.',
         tryThis:
           'Describe behaviour, not feelings: sleep, drinking, temper. Those are symptoms too, and easier to say.',
       },
@@ -139,6 +144,11 @@ export const empathyGuides: readonly EmpathyGuide[] = [
         doi: '10.1111/j.1553-2712.2008.00100.x',
       },
       { label: 'Eaton et al., 2012, Journal of Abnormal Psychology', doi: '10.1037/a0024780' },
+      { label: 'van Oosterhout et al., 2020, JAHA', doi: '10.1161/JAHA.119.014733' },
+      {
+        label: 'Martin, Neighbors & Griffith, 2013, JAMA Psychiatry',
+        doi: '10.1001/jamapsychiatry.2013.1985',
+      },
     ],
   },
   {
@@ -151,7 +161,7 @@ export const empathyGuides: readonly EmpathyGuide[] = [
         looksLike:
           'Irritable over small things: the permission slip, the dentist, the birthday present.',
         underneath:
-          'Each small thing is the visible tip of a running list: noticing, planning, checking. The task itself was never the heavy part.',
+          'Each small thing is the visible tip of a running list: noticing, planning, checking. This background work is taxing and often invisible to both partners.',
         tryThis:
           'Hand over territories, not tasks: "school admin is yours" includes remembering that it exists.',
       },
@@ -168,7 +178,7 @@ export const empathyGuides: readonly EmpathyGuide[] = [
     evidence:
       'Across 29 countries women do about two and a half more hours of unpaid work a day. Interviews with 35 couples found a further layer of anticipating and monitoring, carried mostly by women, while decisions themselves were shared about equally.',
     nuance:
-      'The interview study is small and qualitative. In many households the list-carrier is the man, and the same handover works.',
+      'The interview study is small and qualitative. In some households the list-carrier is the man, and the same handover works.',
     sources: [
       { label: 'Daminger, 2019, American Sociological Review', doi: '10.1177/0003122419859007' },
       { label: 'Miranda, 2011, OECD Working Papers', doi: '10.1787/5kghrjm8s142-en' },

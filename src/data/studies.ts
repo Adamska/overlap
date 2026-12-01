@@ -1,5 +1,6 @@
 import { resolveEffect } from '@/engine/statistics';
 import type { Chapter, ChapterId, Study } from '@/types/atlas';
+import { clockStudies } from './studies/clocks';
 import { cognitionStudies } from './studies/cognition';
 import { cultureStudies } from './studies/culture';
 import { distressStudies } from './studies/distress';
@@ -36,6 +37,7 @@ export const chapters: readonly Chapter[] = [
 
 /** Reading order inside each chapter: the most relatable finding first. */
 export const studies: readonly Study[] = [
+  ...clockStudies,
   ...performanceStudies,
   ...sensesStudies,
   ...medicineStudies,

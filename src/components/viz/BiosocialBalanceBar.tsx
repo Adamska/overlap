@@ -48,7 +48,9 @@ export function BiosocialBalanceBar({ etiology }: { etiology: EtiologyWeights })
                 <LevelDots level={etiology[key]} />
               </span>
             </div>
-            <p className="text-[13px] leading-relaxed text-alabaster/80">{etiology.rationale[key]}</p>
+            <p className="text-[13px] leading-relaxed text-alabaster/80">
+              {etiology.rationale[key]}
+            </p>
             {etiology.sources?.[key]?.map((source) => (
               <a
                 key={source.doi}

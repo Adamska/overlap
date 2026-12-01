@@ -28,9 +28,13 @@ export const workStudies: Study[] = [
         biology:
           'Pregnancy, birth and breastfeeding explain months, not a gap that is intact a decade later. Adoptive mothers show similar penalties (Kleven, Landais & Søgaard, 2021).',
         culture:
-          'The penalty runs in families: women whose own mothers cut back more after children go on to cut back more themselves.',
+          'The penalty is passed down: women whose mothers worked less than their fathers face larger penalties themselves.',
         structure:
-          'Its size differs sharply between otherwise similar countries, which points to norms and institutions, not to anything fixed.',
+          'Its size differs sharply between otherwise similar countries, which the authors link to family policy and gender norms.',
+      },
+      sources: {
+        biology: [{ label: 'Kleven, Landais & Søgaard, 2021', doi: '10.1257/aeri.20200260' }],
+        structure: [{ label: 'Kleven et al., 2019', doi: '10.1257/pandp.20191078' }],
       },
     },
     citation: {
@@ -45,8 +49,7 @@ export const workStudies: Study[] = [
       countries: 'Denmark',
     },
     weird: true,
-    caveat:
-      'Denmark has generous childcare and parental leave, and the penalty is still a fifth. This is an average: some mothers lose nothing and some leave paid work entirely.',
+    caveat: 'This is an average across all mothers, in a country with extensive public childcare.',
   },
   {
     id: 'greedy-work',
@@ -56,7 +59,7 @@ export const workStudies: Study[] = [
     translation:
       'At graduation the women earned $115,000 a year and the men $130,000. Nine years later it was $250,000 and $400,000.',
     context:
-      'Graduates of one elite business school start almost level. A decade on, three things account for most of the gap: slightly different training before graduation, more career interruptions and shorter working weeks, and the presence of children is the main driver of the last two. Claudia Goldin later called such careers greedy work: jobs that pay disproportionately for long, inflexible hours.',
+      'Graduates of one elite business school start almost level. A decade on, three things account for most of the gap: slightly different training before graduation, more career interruptions and shorter working weeks, and the presence of children is the main driver of the last two. Goldin later showed that much of the remaining gap comes from jobs that disproportionately reward long, particular hours, and called this greedy work.',
     effect: {
       kind: 'gap',
       women: 250,
@@ -72,11 +75,18 @@ export const workStudies: Study[] = [
       structure: 'major',
       rationale: {
         biology:
-          'Nothing about ability: the women and men here had near-identical qualifications and starting pay.',
+          'Nothing here points to ability: women and men started on nearly identical pay, and the gap grew with career breaks and shorter hours after children.',
         culture:
-          'When one career in a couple has to give, the expectation that it will be hers still decides most cases.',
+          'Norms against wives out-earning husbands are strong: where a wife would likely out-earn her husband, she is less likely to work and earns below her potential.',
         structure:
           'Some professions pay disproportionately more for the sixtieth hour than for the fortieth. Where colleagues can cover for each other, as in pharmacy, the gap almost disappears.',
+      },
+      sources: {
+        culture: [{ label: 'Bertrand, Kamenica & Pan, 2015', doi: '10.1093/qje/qjv001' }],
+        structure: [
+          { label: 'Goldin, 2014', doi: '10.1257/aer.104.4.1091' },
+          { label: 'Goldin & Katz, 2016', doi: '10.1086/685505' },
+        ],
       },
     },
     citation: {
@@ -127,11 +137,14 @@ export const workStudies: Study[] = [
       culture: 'major',
       structure: 'partial',
       rationale: {
-        biology: 'Beyond birth and breastfeeding, nothing biological assigns laundry.',
+        biology: 'Not examined by this research beyond pregnancy and breastfeeding.',
         culture:
-          'The gap runs from about one hour to five depending on the country, the signature of norms about whose job the home is.',
+          'The gap runs from about one hour to five depending on the country, variation the author links mostly to demographics and public policy.',
         structure:
-          'Where childcare is scarce and men’s hours are long, someone has to stay home, and the lower earner usually does.',
+          'Women did less housework as their pay rose toward their husband’s, but when they out-earned him, housework shifted back toward them.',
+      },
+      sources: {
+        structure: [{ label: 'Bittman et al., 2003', doi: '10.1086/378341' }],
       },
     },
     citation: {
@@ -141,6 +154,7 @@ export const workStudies: Study[] = [
       journal: 'OECD Social, Employment and Migration Working Papers, No. 116',
       doi: '10.1787/5kghrjm8s142-en',
       design: 'Time-use surveys',
+      publication: 'working paper',
       sampleSize: null,
       sampleLabel: 'National time-use surveys conducted between 1998 and 2009',
       countries: '26 OECD countries plus China, India and South Africa',

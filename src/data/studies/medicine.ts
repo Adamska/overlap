@@ -28,11 +28,22 @@ export const medicineStudies: Study[] = [
       structure: 'partial',
       rationale: {
         biology:
-          'Heart attacks in women more often involve small-vessel disease or plaque erosion, which can announce themselves as breathlessness, nausea or back pain rather than crushing chest pain.',
+          'Women’s heart attacks more often involve plaque erosion or arteries without a major blockage, and more often bring back pain, nausea or breathlessness.',
         culture:
-          'Patients and bystanders alike learn one picture of a heart attack. Symptoms that do not match it are easier to wait out or explain away.',
+          'In interviews, young women who had a heart attack often put their symptoms down to other causes and delayed seeking care.',
         structure:
-          'Diagnostic habits and triage rules were shaped by trials that enrolled mostly men, which slows recognition when the presentation differs.',
+          'Women remain under-represented in heart-attack trials, about one woman for every three men, and under-recognition leads to less aggressive treatment.',
+      },
+      sources: {
+        biology: [
+          { label: 'Mehta et al., 2016', doi: '10.1161/CIR.0000000000000351' },
+          { label: 'van Oosterhout et al., 2020', doi: '10.1161/JAHA.119.014733' },
+        ],
+        culture: [{ label: 'Lichtman et al., 2015', doi: '10.1161/CIRCOUTCOMES.114.001612' }],
+        structure: [
+          { label: 'Jin et al., 2020', doi: '10.1161/CIRCULATIONAHA.119.043594' },
+          { label: 'Maas & Appelman, 2010', doi: '10.1007/s12471-010-0841-y' },
+        ],
       },
     },
     citation: {
@@ -79,11 +90,14 @@ export const medicineStudies: Study[] = [
       structure: 'minor',
       rationale: {
         biology:
-          'Women clear zolpidem more slowly. In a controlled crossover study, the same dose produced blood exposure 40 to 50% higher in women (Greenblatt et al., 2014).',
-        culture:
-          'There is little evidence that habits or expectations contribute to the difference in blood levels.',
+          'Women clear zolpidem more slowly: in a crossover study of a low-dose form taken under the tongue, the same dose gave women 40 to 50% higher blood exposure.',
+        culture: 'Not examined by the research behind this finding.',
         structure:
-          'The original dose was set without analysing women separately, and the label changed two decades after the drug was approved.',
+          'The FDA halved the dose for women in 2013. No other regulator followed, and some pharmacologists argue the evidence for that cut is weak.',
+      },
+      sources: {
+        biology: [{ label: 'Greenblatt et al., 2014', doi: '10.1002/jcph.220' }],
+        structure: [{ label: 'Greenblatt et al., 2019', doi: '10.1097/JCP.0000000000001026' }],
       },
     },
     citation: {
@@ -93,6 +107,7 @@ export const medicineStudies: Study[] = [
       journal: 'New England Journal of Medicine, 369(8), 689–691',
       doi: '10.1056/NEJMp1307972',
       design: 'Regulatory analysis',
+      publication: 'commentary',
       sampleSize: 500,
       sampleLabel: 'About 250 women and 250 men in pharmacokinetic trials reviewed by the FDA',
       countries: 'United States',
@@ -128,10 +143,15 @@ export const medicineStudies: Study[] = [
       structure: 'minor',
       rationale: {
         biology:
-          'The X chromosome carries many immune-related genes and oestrogens strengthen immune responses. That is protective against infection and more likely to turn against the body itself.',
-        culture: 'There is little evidence that upbringing changes who develops autoimmunity.',
-        structure:
-          'Counts depend on who gets diagnosed. Access to care, and whether diffuse symptoms are taken seriously, move the numbers in both directions.',
+          'Females mount stronger immune responses, which helps against infection but raises the risk of autoimmunity; genes on the X chromosome and sex hormones both contribute.',
+        culture: 'Not examined by the research behind this finding.',
+        structure: 'Prevalence estimates may also depend on who gets diagnosed.',
+      },
+      sources: {
+        biology: [
+          { label: 'Libert, Dejager & Pinheiro, 2010', doi: '10.1038/nri2815' },
+          { label: 'Klein & Flanagan, 2016', doi: '10.1038/nri.2016.90' },
+        ],
       },
     },
     citation: {

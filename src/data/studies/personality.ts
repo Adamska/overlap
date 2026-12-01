@@ -7,7 +7,7 @@ export const personalityStudies: Study[] = [
     topic: 'The typical psychological difference',
     headline: 'Across 12 million people, the typical psychological difference is small.',
     context:
-      'This synthesis pooled 106 meta-analyses and 386 separate comparisons, from attention to self-esteem. The average difference was 0.21 standard deviations, and 85% of all comparisons were small or very small. Only a handful were large.',
+      'This synthesis pooled 106 meta-analyses and 386 separate comparisons, from attention to self-esteem. The average difference was 0.21 standard deviations, and 85% of all comparisons were small or very small. About 3% were large or very large.',
     effect: {
       kind: 'distribution',
       d: 0.21,
@@ -63,11 +63,17 @@ export const personalityStudies: Study[] = [
       structure: 'partial',
       rationale: {
         biology:
-          'The difference shows up in very different societies and widens around puberty, which points to some biological contribution.',
+          'The difference appears across very different societies and takes its adult form around age 14, consistent with some biological contribution.',
         culture:
-          'Its size varies several-fold between countries, so culture clearly tunes it, including which feelings each sex is allowed to admit to.',
+          'Its size varies between countries and is largest in European and American cultures, so culture clearly tunes it.',
         structure:
           'The widening in prosperous countries came mainly from men scoring lower there, which suggests living conditions shape how traits are expressed.',
+      },
+      sources: {
+        biology: [{ label: 'De Bolle et al., 2015', doi: '10.1037/a0038497' }],
+        culture: [
+          { label: 'Costa, Terracciano & McCrae, 2001', doi: '10.1037/0022-3514.81.2.322' },
+        ],
       },
     },
     citation: {
@@ -113,11 +119,19 @@ export const personalityStudies: Study[] = [
       structure: 'minor',
       rationale: {
         biology:
-          'Differences in nurturance appear across cultures and in other primates, consistent with some inherited component.',
+          'Women score higher on agreeableness and warmth across 26 cultures, and young primates show some sex differences in social behaviour.',
         culture:
-          'Girls are praised for being considerate and boys for standing their ground, and questionnaires capture the self-image that results.',
+          'Social role theory proposes that gender-role expectations shape self-images, which questionnaires then capture.',
         structure:
-          'Roles feed back into traits: people in caring jobs and caring roles practise accommodation daily.',
+          'The same theory proposes that daily roles, such as caring work, feed back into traits.',
+      },
+      sources: {
+        biology: [
+          { label: 'Costa, Terracciano & McCrae, 2001', doi: '10.1037/0022-3514.81.2.322' },
+          { label: 'Lonsdorf, 2017', doi: '10.1002/jnr.23862' },
+        ],
+        culture: [{ label: 'Eagly & Wood, 1999', doi: '10.1037/0003-066X.54.6.408' }],
+        structure: [{ label: 'Eagly & Wood, 1999', doi: '10.1037/0003-066X.54.6.408' }],
       },
     },
     citation: {
@@ -161,11 +175,19 @@ export const personalityStudies: Study[] = [
       structure: 'minor',
       rationale: {
         biology:
-          'Play preferences diverge in infancy and shift with prenatal hormone exposure, which suggests an early push that later choices build on.',
+          'Toy preferences differ strongly from toddlerhood, and girls exposed to high prenatal androgens prefer boy-typed toys and later show more things-oriented interests.',
         culture:
-          'Children learn early which jobs belong to whom, and interest inventories ask about occupations that already carry a gender label.',
+          'Six-year-olds already know which jobs are gendered, and how questionnaire items are written can substantially change the measured gap.',
         structure:
-          'Interest follows opportunity. Medicine and law went from overwhelmingly male to balanced within two generations of opening up.',
+          'Women’s entry into US law and medical schools rose sharply after 1970, helped by access to the contraceptive pill.',
+      },
+      sources: {
+        biology: [
+          { label: 'Berenbaum & Hines, 1992', doi: '10.1111/j.1467-9280.1992.tb00028.x' },
+          { label: 'Beltz, Swanson & Berenbaum, 2011', doi: '10.1016/j.yhbeh.2011.06.002' },
+        ],
+        culture: [{ label: 'Liben, Bigler & Krogh, 2001', doi: '10.1006/jecp.2000.2611' }],
+        structure: [{ label: 'Goldin & Katz, 2002', doi: '10.1086/340778' }],
       },
     },
     citation: {

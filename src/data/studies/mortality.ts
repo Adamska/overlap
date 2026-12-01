@@ -28,9 +28,13 @@ export const mortalityStudies: Study[] = [
         biology:
           'Men develop cardiovascular disease seven to ten years earlier than women on average.',
         culture:
-          'Long paid hours are still expected of men, and admired in them, in most countries.',
+          'Men who seek flexible work are judged less masculine, so many are reluctant to ask.',
         structure:
-          'The figure counts paid work only. Unpaid hours, which fall mostly on women, are not in the exposure data at all.',
+          'The exposure counts hours in paid employment only; unpaid housework and care, done mostly by women, are left out.',
+      },
+      sources: {
+        biology: [{ label: 'Maas & Appelman, 2010', doi: '10.1007/s12471-010-0841-y' }],
+        culture: [{ label: 'Vandello et al., 2013', doi: '10.1111/josi.12016' }],
       },
     },
     citation: {
@@ -46,8 +50,7 @@ export const mortalityStudies: Study[] = [
       countries: 'Worldwide',
     },
     weird: false,
-    caveat:
-      'These are modelled estimates, not counted deaths. The same structure that takes mothers’ earnings takes fathers’ health.',
+    caveat: 'These are modelled estimates, not counted deaths.',
   },
   {
     id: 'longevity',
@@ -73,11 +76,18 @@ export const mortalityStudies: Study[] = [
       structure: 'minor',
       rationale: {
         biology:
-          'Newborn girls survived better than newborn boys under the same conditions, at an age when behaviour cannot differ.',
+          'Newborn girls survived better than newborn boys under the same conditions, at an age when social differences are minimal or favour boys.',
         culture:
-          'In ordinary times, smoking, drinking and risk-taking widen the gap. Among Bavarian monks and nuns, who live alike, women’s advantage is no more than about a year.',
+          'In ordinary times, smoking- and alcohol-related deaths explain over half of Europe’s excess male mortality. Among Bavarian monks and nuns, who live alike, women’s advantage is no more than about a year.',
         structure:
-          'Dangerous work, war and less contact with doctors add male deaths that biology does not require.',
+          'Men also consult doctors about a third less often than women, which may add avoidable deaths.',
+      },
+      sources: {
+        culture: [
+          { label: 'McCartney et al., 2011', doi: '10.1136/tc.2010.037929' },
+          { label: 'Luy, 2003', doi: '10.1111/j.1728-4457.2003.00647.x' },
+        ],
+        structure: [{ label: 'Wang et al., 2013', doi: '10.1136/bmjopen-2013-003320' }],
       },
     },
     citation: {
