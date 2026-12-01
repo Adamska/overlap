@@ -32,7 +32,11 @@ function ChapterTabs() {
   };
 
   return (
-    <div role="tablist" aria-label="Chapters" className="flex flex-wrap gap-x-8 gap-y-3 border-b border-white/8">
+    <div
+      role="tablist"
+      aria-label="Chapters"
+      className="flex flex-wrap gap-x-8 gap-y-3 border-b border-white/8"
+    >
       {tabs.map((tab) => {
         const selected = tab.id === activeChapter;
         return (
@@ -43,7 +47,9 @@ function ChapterTabs() {
             aria-selected={selected}
             onClick={() => open(tab.id)}
             className={`-mb-px flex items-baseline gap-3 border-b pb-4 text-left transition-colors duration-500 ${
-              selected ? 'border-alabaster text-alabaster' : 'border-transparent text-alabaster/60 hover:text-alabaster/90'
+              selected
+                ? 'border-alabaster text-alabaster'
+                : 'border-transparent text-alabaster/60 hover:text-alabaster/90'
             }`}
           >
             {tab.numeral && <span className="tabular text-[12px]">{tab.numeral}</span>}
@@ -77,15 +83,19 @@ export function StudyExplorer() {
   };
 
   return (
-    <section ref={section} id="atlas" className="relative mx-auto max-w-[1440px] scroll-mt-10 px-6 pt-32 pb-28 lg:px-12">
+    <section
+      ref={section}
+      id="atlas"
+      className="relative mx-auto max-w-[1440px] scroll-mt-10 px-6 pt-32 pb-28 lg:px-12"
+    >
       <header className="mb-12 max-w-3xl">
         <p className="eyebrow mb-5">The atlas</p>
         <h2 className="font-display text-5xl leading-[1.04] text-balance lg:text-7xl">
           {studies.length} studies, one question: how much of the picture is shared?
         </h2>
         <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-alabaster/80">
-          Pick a finding. Read the sentence first, then the picture: two curves where every dot is
-          a person, or a crowd of one hundred you can count.
+          Pick a finding. Read the sentence first, then the picture: two curves where every dot is a
+          person, or a crowd of one hundred you can count.
         </p>
       </header>
 
@@ -119,7 +129,9 @@ export function StudyExplorer() {
       </div>
 
       {chapter && !search && (
-        <p className="mb-8 max-w-2xl text-[15px] leading-relaxed text-alabaster/75">{chapter.summary}</p>
+        <p className="mb-8 max-w-2xl text-[15px] leading-relaxed text-alabaster/75">
+          {chapter.summary}
+        </p>
       )}
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,330px)_minmax(0,1fr)] lg:gap-16">

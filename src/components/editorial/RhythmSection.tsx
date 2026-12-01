@@ -34,7 +34,11 @@ export function RhythmSection() {
   useSectionFocus(section, 'ambient');
 
   return (
-    <section ref={section} id="rhythms" className="relative mx-auto max-w-[1440px] scroll-mt-10 px-6 py-32 lg:px-12">
+    <section
+      ref={section}
+      id="rhythms"
+      className="relative mx-auto max-w-[1440px] scroll-mt-10 px-6 py-32 lg:px-12"
+    >
       <header className="mb-14 max-w-3xl">
         <p className="eyebrow mb-5">Rhythms and thresholds</p>
         <h2 className="font-display text-5xl leading-[1.04] text-balance lg:text-7xl">

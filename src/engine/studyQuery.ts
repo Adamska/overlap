@@ -12,11 +12,7 @@ export function sortableOverlap(study: Study): number | null {
   return resolved ? overlapCoefficient(resolved.d, resolved.sdRatio) : null;
 }
 
-const normalise = (text: string): string =>
-  text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
+const normalise = (text: string): string => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 export function queryStudies(
   all: readonly Study[],
@@ -29,7 +25,13 @@ export function queryStudies(
     if (terms.length === 0 && chapter !== 'all' && study.chapter !== chapter) return false;
     if (terms.length === 0) return true;
     const haystack = normalise(
-      [study.topic, study.headline, study.context, study.citation.authors, study.citation.journal].join(' '),
+      [
+        study.topic,
+        study.headline,
+        study.context,
+        study.citation.authors,
+        study.citation.journal,
+      ].join(' '),
     );
     return terms.every((term) => haystack.includes(term));
   });

@@ -17,7 +17,16 @@ export function TemperatureEffect() {
       <label className="eyebrow" htmlFor="room-warmer">
         Make the room warmer by <span className="tabular text-alabaster">{warmer} °C</span>
       </label>
-      <input id="room-warmer" type="range" className="scrubber" min={1} max={8} step={1} value={warmer} onChange={(event) => setWarmer(Number(event.target.value))} />
+      <input
+        id="room-warmer"
+        type="range"
+        className="scrubber"
+        min={1}
+        max={8}
+        step={1}
+        value={warmer}
+        onChange={(event) => setWarmer(Number(event.target.value))}
+      />
 
       {(['maths', 'verbal'] as const).map((test) => (
         <div key={test}>
@@ -28,7 +37,10 @@ export function TemperatureEffect() {
             const width = Math.min(Math.abs(change) / SCALE, 1) * 50;
             const uncertain = group === 'men' && !TEMPERATURE_SLOPES[test].menSignificant;
             return (
-              <div key={group} className="mb-1.5 grid grid-cols-[4.5rem_1fr_5rem] items-center gap-3 text-[13px]">
+              <div
+                key={group}
+                className="mb-1.5 grid grid-cols-[4.5rem_1fr_5rem] items-center gap-3 text-[13px]"
+              >
                 <span className="text-alabaster/80">{group === 'women' ? 'Women' : 'Men'}</span>
                 <span className="relative h-3">
                   <span className="absolute inset-y-0 left-1/2 w-px bg-white/25" />

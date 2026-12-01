@@ -29,10 +29,15 @@ export function MorningAfter() {
         <div key={row.form}>
           <p className="eyebrow mb-3">{row.form}</p>
           {GROUPS.map((group) => (
-            <div key={group} className="mb-2 grid grid-cols-[4.5rem_1fr_3rem] items-center gap-3 text-[13px]">
+            <div
+              key={group}
+              className="mb-2 grid grid-cols-[4.5rem_1fr_3rem] items-center gap-3 text-[13px]"
+            >
               <span className="text-alabaster/80">{group === 'women' ? 'Women' : 'Men'}</span>
               <HundredDots lit={Math.round(row[group] * 100)} group={group} />
-              <span className="tabular text-right text-alabaster">{Math.round(row[group] * 100)}</span>
+              <span className="tabular text-right text-alabaster">
+                {Math.round(row[group] * 100)}
+              </span>
             </div>
           ))}
         </div>

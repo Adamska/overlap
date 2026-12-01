@@ -64,7 +64,10 @@ export function SiteNav() {
           Overlap
         </button>
 
-        <nav aria-label="Sections" className="pointer-events-auto hidden items-center gap-6 lg:flex">
+        <nav
+          aria-label="Sections"
+          className="pointer-events-auto hidden items-center gap-6 lg:flex"
+        >
           {LINKS.map((link) => {
             const active = current === link.id;
             return (

@@ -37,7 +37,9 @@ describe('crowd of 100', () => {
       const layout = buildCrowd(study.effect);
       const resolved = resolveEffect(study.effect);
       expect(layout?.dots).toHaveLength(CROWD_SIZE * 2);
-      expect(layout?.pairs).toBe(Math.round(overlapCoefficient(resolved.d, resolved.sdRatio) * CROWD_SIZE));
+      expect(layout?.pairs).toBe(
+        Math.round(overlapCoefficient(resolved.d, resolved.sdRatio) * CROWD_SIZE),
+      );
     }
   });
 });
@@ -45,7 +47,8 @@ describe('crowd of 100', () => {
 describe('real units', () => {
   it('round-trips between the pooled axis and measured units', () => {
     const grip = studyById('grip-strength');
-    if (grip.effect.kind !== 'distribution' || !grip.effect.units) throw new Error('grip needs units');
+    if (grip.effect.kind !== 'distribution' || !grip.effect.units)
+      throw new Error('grip needs units');
     const scale = unitScale(grip.effect.units);
     expect(scale.toAxis(scale.toReal(1.3))).toBeCloseTo(1.3, 9);
     expect(scale.toReal(grip.effect.d / 2)).toBeCloseTo(grip.effect.units.women.mean, 1);

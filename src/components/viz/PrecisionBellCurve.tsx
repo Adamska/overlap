@@ -86,7 +86,12 @@ export function PrecisionBellCurve({ study, effect }: PrecisionBellCurveProps) {
           onPointerCancel={release}
           onPointerLeave={() => setHover(null)}
         >
-          <CurveLayers geometry={geometry} threshold={threshold} showTail={showTail} nouns={nouns} />
+          <CurveLayers
+            geometry={geometry}
+            threshold={threshold}
+            showTail={showTail}
+            nouns={nouns}
+          />
           <CurveAxis geometry={geometry} width={width} axis={effect.axis} scale={scale} />
 
           <g className={locked ? undefined : 'cursor-ew-resize'} opacity={showTail ? 1 : 0.45}>

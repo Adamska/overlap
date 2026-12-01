@@ -27,8 +27,8 @@ function SourceLine({ entry }: { entry: ClaimSource }) {
   return (
     <li className="text-[12px] leading-relaxed text-alabaster/70">
       {lead}
-      {multiple ? ' et al.' : ''} ({entry.year}), <em>{entry.journal.split(',')[0]}</em>. {entry.design},{' '}
-      {entry.sample}.{' '}
+      {multiple ? ' et al.' : ''} ({entry.year}), <em>{entry.journal.split(',')[0]}</em>.{' '}
+      {entry.design}, {entry.sample}.{' '}
       <a
         href={`https://doi.org/${entry.doi}`}
         target="_blank"

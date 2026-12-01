@@ -1,6 +1,12 @@
 'use client';
 
-import { averageExceeds, magnitude, overlapCoefficient, pairsOutOfHundred, resolveEffect } from '@/engine/statistics';
+import {
+  averageExceeds,
+  magnitude,
+  overlapCoefficient,
+  pairsOutOfHundred,
+  resolveEffect,
+} from '@/engine/statistics';
 import { formatRatio, nounsFor } from '@/engine/translate';
 import { GROUP_COLOR } from '@/theme/palette';
 import type { Study } from '@/types/atlas';
@@ -24,11 +30,17 @@ export function HeadlineStat({ study }: { study: Study }) {
   let value: React.ReactNode;
   let caption: string;
   if (effect.kind === 'distribution') {
-    value = <NumberTicker value={Math.min(overlapCoefficient(effect.d, effect.sdRatio ?? 1) * 100, 99.4)} suffix="%" />;
+    value = (
+      <NumberTicker
+        value={Math.min(overlapCoefficient(effect.d, effect.sdRatio ?? 1) * 100, 99.4)}
+        suffix="%"
+      />
+    );
     caption = 'of the two groups overlap';
   } else if (effect.kind === 'rate') {
     const leading = effect.women >= effect.men ? 'women' : 'men';
-    const ratio = Math.max(effect.women, effect.men) / Math.max(Math.min(effect.women, effect.men), 1e-9);
+    const ratio =
+      Math.max(effect.women, effect.men) / Math.max(Math.min(effect.women, effect.men), 1e-9);
     value = <span className="tabular">{formatRatio(ratio)}×</span>;
     caption = `as common among ${nouns[leading].many}`;
   } else if (effect.composition) {
@@ -37,7 +49,8 @@ export function HeadlineStat({ study }: { study: Study }) {
     caption = `are ${nouns[leading].many}`;
   } else {
     const leading = effect.women >= effect.men ? 'women' : 'men';
-    const ratio = Math.max(effect.women, effect.men) / Math.max(Math.min(effect.women, effect.men), 1e-9);
+    const ratio =
+      Math.max(effect.women, effect.men) / Math.max(Math.min(effect.women, effect.men), 1e-9);
     value = <span className="tabular">{formatRatio(ratio)}×</span>;
     caption = `higher for ${nouns[leading].many}`;
   }
@@ -60,12 +73,16 @@ export function HeadlineStat({ study }: { study: Study }) {
                 {Math.abs(resolved.d).toFixed(2)} · {magnitude(resolved.d)}
               </Detail>
               <Detail label="Out of 100 random pairs">
-                <span style={{ color: GROUP_COLOR.women }}>{pairsOutOfHundred(resolved.d).women}</span>
+                <span style={{ color: GROUP_COLOR.women }}>
+                  {pairsOutOfHundred(resolved.d).women}
+                </span>
                 {' : '}
                 <span style={{ color: GROUP_COLOR.men }}>{pairsOutOfHundred(resolved.d).men}</span>
               </Detail>
               <Detail label="Cohen's U3">{Math.round(averageExceeds(resolved.d) * 100)}%</Detail>
-              {resolved.sdRatio !== 1 && <Detail label="Spread ratio, men to women">{resolved.sdRatio.toFixed(2)}</Detail>}
+              {resolved.sdRatio !== 1 && (
+                <Detail label="Spread ratio, men to women">{resolved.sdRatio.toFixed(2)}</Detail>
+              )}
             </>
           )}
           {effect.kind === 'rate' && (

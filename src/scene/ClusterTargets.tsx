@@ -25,7 +25,10 @@ export function ClusterTargets() {
   const targets = useRef<(ThreeGroup | null)[]>([]);
   const active = focus === 'hero' && heroStep === 0;
 
-  const centers = useMemo(() => CONTINUUM.map((_, index) => clusterCenter(index, CONTINUUM.length)), []);
+  const centers = useMemo(
+    () => CONTINUUM.map((_, index) => clusterCenter(index, CONTINUUM.length)),
+    [],
+  );
   const resources = useMemo(
     () => ({
       geometry: new SphereGeometry(HIT_RADIUS, 8, 8),

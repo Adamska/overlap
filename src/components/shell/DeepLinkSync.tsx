@@ -34,7 +34,9 @@ export function DeepLinkSync() {
 
     const onPopState = () => {
       restoring = true;
-      useOverlapStore.getState().selectStudy(studyFromPath(window.location.pathname) ?? DEFAULT_STUDY_ID);
+      useOverlapStore
+        .getState()
+        .selectStudy(studyFromPath(window.location.pathname) ?? DEFAULT_STUDY_ID);
       restoring = false;
     };
 

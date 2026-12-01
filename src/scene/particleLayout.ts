@@ -32,14 +32,20 @@ const PEAK_DENSITY = normalPdf(0);
 /** Equal-area spacing on an annulus: r = √(r₀² + t (r₁² − r₀²)), most alike studies innermost. */
 function clusterRadius(index: number, count: number): number {
   const spread = count > 1 ? index / (count - 1) : 0;
-  return Math.sqrt(RING_INNER * RING_INNER + spread * (RING_OUTER * RING_OUTER - RING_INNER * RING_INNER));
+  return Math.sqrt(
+    RING_INNER * RING_INNER + spread * (RING_OUTER * RING_OUTER - RING_INNER * RING_INNER),
+  );
 }
 
 /** Resting centre of one study's cluster in the continuum, before its orbit rotates it. */
 export function clusterCenter(index: number, count: number): ClusterCenter {
   const radius = clusterRadius(index, count);
   const theta = index * GOLDEN_ANGLE;
-  return { x: radius * Math.cos(theta), z: radius * Math.sin(theta), speed: 0.05 / (0.7 + radius * 0.4) };
+  return {
+    x: radius * Math.cos(theta),
+    z: radius * Math.sin(theta),
+    speed: 0.05 / (0.7 + radius * 0.4),
+  };
 }
 
 function shuffled(length: number, random: Random): Uint32Array {

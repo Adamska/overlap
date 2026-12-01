@@ -15,7 +15,11 @@ function ViewModeToggle({ study }: { study: Study }) {
   const setViewMode = useOverlapStore((state) => state.setViewMode);
   if (!supportsMode(study.effect, 'crowd')) return null;
   return (
-    <div role="tablist" aria-label="How to look at this finding" className="hairline flex rounded-full p-1">
+    <div
+      role="tablist"
+      aria-label="How to look at this finding"
+      className="hairline flex rounded-full p-1"
+    >
       {VIEW_MODES.map((mode) => {
         const selected = viewMode === mode.id;
         return (

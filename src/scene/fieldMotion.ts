@@ -160,7 +160,12 @@ export function advanceField(store: OverlapState, view: Viewport, delta: number)
   } else {
     state = 'galaxy';
     dim = store.focus === 'hero' ? 1 : 0;
-    fit({ left: 0, top: 0, width: view.pixelW, height: view.pixelH }, view, GALAXY_BOX[0], GALAXY_BOX[1]);
+    fit(
+      { left: 0, top: 0, width: view.pixelW, height: view.pixelH },
+      view,
+      GALAXY_BOX[0],
+      GALAXY_BOX[1],
+    );
     // On portrait screens the ring is sized by height, so its sides run off-screen and the
     // clusters frame the text from above and below.
     if (view.worldW < view.worldH) {
