@@ -145,7 +145,7 @@ export function advanceField(
     mosaic = 1;
     place(rect, MOSAIC_BOX[0], MOSAIC_BOX[1], 0, viewW, viewH);
   } else {
-    dim = store.focus === 'hero' ? 1 : 0.2;
+    dim = store.focus === 'hero' ? 1 : 0.13;
     place(
       FULL_VIEWPORT,
       GALAXY_BOX[0],
